@@ -57,6 +57,8 @@ Clone this repository including its submodules (`git clone --recursive`,
 or `git submodule update --init` in an existing clone). The submodule in
 `deps/uvm-verilator` provides the UVM package required by the UVM
 testbenches. `deps/scripts` provides git utility scripts and hooks.
+`deps/workflows` provides the shared agent workflow docs (rules,
+recipes, tricks).
 
 Once per clone, run the hook setup to point git at the hooks shipped in
 `deps/scripts/git-hooks/`:

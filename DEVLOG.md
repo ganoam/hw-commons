@@ -87,3 +87,13 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 ## 2026-11-24: bump workflows 7ea49fa9...720c0a39 (35 commits)
 
 ## 2026-11-24: bump scripts 3fdd1a5e...f4c1869c (22 commits)
+
+## 2026-11-24 [inferred from git log]: agentic workflow made public
+
+- owner: DEVLOG graduated out of `.gitprivate` and was published to `main`; AGENTS.md and `recipes/` went public in the same sweep and were published too.
+- owner: the setup-script tombstones were dropped (deprecated by publish-root markers), leaving `.gitprivate` at a minimal list.
+- owner: deps pins bumped on both branches; `main` merged into `private`.
+
+## 2026-12-09 [inferred from git log]: .gitprivate extended
+
+- owner: a second private path registered in `.gitprivate` and its file added; commit tagged `publish-base`, `private` one ahead of `mirror/private` (unpushed).

@@ -1,9 +1,9 @@
-# AGENTS.md — notes for anyone working in this repo
+# AGENTS.md: notes for anyone working in this repo
 
-Generic binding rules and operating workflow live in
-`deps/workflows/agents/` (`rules.md`, `workflow.md`) and apply in
-full here. This file holds only repo-specific guidance. Keep it
-current per the shared rules.
+Generic binding rules and operating workflow live in `~/workspaceconfig/deps/workflows/agents/` (`rules.md`, `workflow.md`) and the prose style guide `~/workspaceconfig/deps/workflows/MdStyle.md`; all apply in full here.
+Resolve them through the checkout chain: `~/workspaceconfig/deps/workflows`, then `deps/workflows` in this repo, then `../workflows` for dependency checkouts; if none exists, warn the owner and prompt them to clone the workflows repo.
+This file holds only repo-specific guidance.
+Keep it current per the shared rules.
 
 ## What this is
 
@@ -24,9 +24,9 @@ That ambition shapes how work is done here:
   `deps/workflows/agents/workflow.md` (layering). Repo-specific
   addition: `vlt-debug/WORKAROUNDS.md` indexes reversible workarounds.
 
-Docs: `README.md` (charter + attribution table), `OT-ROADMAP.md`
-(phased port plan), `ROADMAP.md` (IP-level roadmap), `DEVLOG.md`
-(chronology), `plan.md`, `debug.md`.
+Docs: `README.md` (charter + attribution table), `ROADMAP.md`
+(port phases + IP-level roadmap; absorbed the old planning docs),
+`DEVLOG.md` (chronology).
 
 ## Repo-specific rules
 
@@ -41,13 +41,12 @@ Docs: `README.md` (charter + attribution table), `OT-ROADMAP.md`
   show the intended code, register it in `vlt-debug/WORKAROUNDS.md`.
 - Commit style: `[area] short lowercase summary` (see `git log`). Git
   history may be rewritten (README warns of force-pushes); vendored
-  history is preserved via `git filter-repo` merges (remote `ot-filtered`).
-- `DEVLOG.md` is private (`.gitprivate`), dated sections, newest at the
-  bottom.
+  history is preserved via `git filter-repo` merges.
+- `DEVLOG.md`: dated sections, newest at the bottom
 - README upkeep specifics: the **attribution table** must stay true —
   add/adjust a row when vendoring new OpenTitan subtrees or adding
-  authored components. Cross-check `ROADMAP.md`/`OT-ROADMAP.md`
-  checkboxes when milestones land.
+  authored components. Cross-check `ROADMAP.md` checkboxes when
+  milestones land.
 - Non-obvious tool/command knowledge does NOT go in this repo — it lives
   in `deps/workflows/tricks/` (style rules: `agents/workflow.md`).
 
@@ -64,20 +63,21 @@ parameterized infra), `uvm-on-verilator.md` (porting UVM envs to
 Verilator: known limits, triage order). Plus `vlt-debug/WORKAROUNDS.md`
 (reversible-workaround registry, convention below).
 
-## Branching: public `master` vs. `private`
+## Branching: public `main` vs. `private`
 
 This repo runs the git-privacy workflow —
 `deps/workflows/recipes/git-privacy.md` (model, `.gitprivate`
 semantics, `publish.sh` mechanics, graduation recipe). Local instance:
 
-- `origin` = public GitHub repo; private mirror = `self`
-  (`hw-commons-private`); `private` branch tracks `self/master` and is
-  a superset of `master`. Day-to-day work happens on `private`.
-- Private files in `.gitprivate` here: `AGENTS.md`, `DEVLOG.md`,
-  `OT-ROADMAP.md`, `debug.md`, `plan.md`, plus tombstones
-  `setup/setup-git-hooks.sh`, `setup/publish.sh`.
-- Tooling: `deps/scripts` submodule (`git-hooks/`, `git-util/`);
-  `deps/scripts/git-util/setup-git-hooks.sh` once per clone.
+- `origin` = public GitHub repo (`main`); private mirror = `mirror`
+  (`hw-commons-private`); `private` branch tracks `mirror/private` and
+  is a superset of `main`. Day-to-day work happens on `private`.
+- Private files in `.gitprivate` here: `BACKLOG.md` (invisible to all
+  other docs) plus `.gitprivate` itself. The setup-script tombstones
+  were dropped once publish-root markers made them unnecessary.
+- Tooling: `deps/scripts` submodule (`git-hooks/` guards via
+  `core.hooksPath`; `git-util/` ships `publish.sh`, `bump.sh`,
+  `setup-git-hooks.sh`). Hooks installed once per clone.
 
 ## Workaround convention (established, use it)
 
@@ -109,7 +109,7 @@ of the stream_reg env), `vlt-debug/`, `hw/top_dummy/`, top-level docs.
 IEEE 1800.2 UVM kit adapted for Verilator. **Version skew matters**: OT
 code is written against UVM 1.2 idioms; the port is 1800.2-2020 with
 lazily-initialized `phase_done` objections (one shim already needed —
-see OT-ROADMAP Phase 2; prefer a compat layer over patching OT files).
+see ROADMAP Phase 2; prefer a compat layer over patching OT files).
 
 ## Toolchain and build
 
@@ -171,12 +171,12 @@ race; `uvm-verilator` `uvm_pkg.core` (`uvm_dpi.cc` as `cppSource`).
 ## Known limitations (do not "fix" here)
 
 - No covergroups in Verilator — OT signoff is coverage-driven; near-term
-  proxy is line/toggle/FSM code coverage (OT-ROADMAP Phase 4).
+  proxy is line/toggle/FSM code coverage (ROADMAP Phase 3).
 - SVA subset only; `prim_assert` elaboration coverage unsurveyed.
 - `uvm_hdl`/VPI resolves public/synthesized names only; backdoor into
   optimized-away internals can fail silently. RAL frontdoor/backdoor
   unverified at runtime; `dv_base_reg_block` typedef in the generated
-  env_pkg may be dead (`debug.md`).
+  env_pkg may be dead.
 
 ## Current state and next steps
 
@@ -185,7 +185,7 @@ race; `uvm-verilator` `uvm_pkg.core` (`uvm_dpi.cc` as `cppSource`).
   `if_mode`, item compare, auto device-sequence response).
 - `stream_env` refactor landed (`20c35ae5`): parameterized env +
   thin `stream_reg` subclasses.
-- Next (OT-ROADMAP): verify `num_trans`-parameterized smoke test
+- Next (ROADMAP): verify `num_trans`-parameterized smoke test
   end-to-end; file `vlt-debug` bug reports (draft only — owner files);
   reuse `stream_env` on `stream_fifo` to prove reusability; RAL +
   `tl_agent` is the big wall for real OT IPs.
