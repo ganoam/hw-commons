@@ -1,6 +1,7 @@
 # Verilator bug: inherited type param unusable as `::` scope under explicit base specialization
 
 Fork: `Verilator 5.055 devel rev v5.054-65-g4dece87d7` (`~/workspaceconfig/deps/verilator`, uvm-verilator port)
+Re-verified on `v5.054-582-g3b026d650`: still present (all FAIL repros unchanged); the adjacent #6814 shape (`param_arg.sv`) is fixed upstream.
 
 Found while fixing `dv_base_agent.sv:82` for the sim build: the intended spelling `MONITOR_T::REQ_ITEM_T` inside `push_pull_agent` (a subclass whose base is explicitly specialized) cannot be expressed.
 
@@ -71,12 +72,13 @@ In the real code (`push_pull_agent extends dv_reactive_agent#(.MONITOR_T(push_pu
 
 Related, probably the same mechanism (inherited params under an explicitly specialized base not resolving in derived scope):
 
-- **verilator/verilator#6814** (open): inherited type params used as `#(...)` arguments in the derived class (`extends drv#(my_item)` + `port#(REQ,RSP)` member) fails with `Parameter type pin value isn't a type` + `PARSEREF` internal error.
-  Reproduced on this fork (`param_arg.sv`).
-- **#5833** (open): `BUSTYPE::type_id` through a type param, same LinkDot/V3Param tension around `::`-through-param resolution.
-- **#7000** (open): `X::td_t` typedef access through a forwarded type param (interfaces).
+- **verilator/verilator#6814** (closed 2026-11, fixed): inherited type params used as `#(...)` arguments in the derived class (`extends drv#(my_item)` + `port#(REQ,RSP)` member) fails with `Parameter type pin value isn't a type` + `PARSEREF` internal error.
+  Reproduced on this fork (`param_arg.sv`): now passes.
+- **#5833** (closed 2026-10, fixed): `BUSTYPE::type_id` through a type param, same LinkDot/V3Param tension around `::`-through-param resolution.
+- **#7000** (closed, fixed): `X::td_t` typedef access through a forwarded type param (interfaces).
 
 Could not find an upstream report of this exact shape (param-as-`::`-scope vs explicit spec); the repro index below is the report draft.
+As of v5.054-582 every previously-filed cousin is fixed while this shape still fails: it needs a new report.
 
 ## Repro index (`repros/`)
 

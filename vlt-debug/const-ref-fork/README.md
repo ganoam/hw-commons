@@ -1,6 +1,7 @@
 # Verilator: `const ref` formal captured into a spawned fork process → non-const C++ ref ("discards qualifiers")
 
 Fork: `Verilator 5.055 devel rev v5.054-65-g4dece87d7` (`~/workspaceconfig/deps/verilator`, uvm-verilator port)
+Re-verified on `v5.054-582-g3b026d650`: **fixed upstream** (`repro.sv`, `repro_nested.sv` compile and run); the pass-by-value workaround is revertible.
 
 A *codegen* (not frontend) blocker in the `ganoam:dv:stream_reg_sim` build, surfaced after the output-after-timing frontend errors were worked around.
 Verilation completes; the generated C++ fails to compile:

@@ -1,6 +1,7 @@
 # Verilator bug: `expects CLASSREFDTYPE 'X', got CLASSREFDTYPE 'X'`
 
 Fork: `Verilator 5.055 devel rev v5.054-65-g4dece87d7` (`~/workspaceconfig/deps/verilator`, uvm-verilator port)
+Re-verified on `v5.054-582-g3b026d650`: still present (bare `T::type_id::create` fails on repro/a/t_min3/t_min3_fix/t_uvm2; the omitted-`#(.W(32))` decl path is fixed; new `%Warning-NONSTD` on bare param-class refs).
 
 Two error shapes observed in `fusesoc --cores-root=. run --target=lint --setup --build ganoam:dv:stream_reg_sim:0.1`:
 
@@ -25,9 +26,9 @@ c = comp_c#()::type_id::create();   // ERROR too — NONSTD's #() hint doesn't h
 
 Default specialization `comp_c` / `comp_c#()` = `comp_c#(32, W)`, keyed on the formal, distinct from `comp_c#(32,32)`.
 
-Upstream: **verilator/verilator#8588** (open, filed by lowRISC collaborator, same bug, direct-assignment repro).
+Upstream: **verilator/verilator#8588** (open, filed by lowRISC collaborator, same bug, direct-assignment repro; verified still reproducing on v5.054-582).
 Our report adds: the `T::type_id::create` surface (how OpenTitan `push_pull_agent` hits it) and that `#()` doesn't fix it.
-Related: #7892, #7979.
+Related: #7892 (open, still live on v5.054-582), #7979 (open); #5833 (the `BUSTYPE::type_id` default-param case) is closed/fixed and a different mechanism.
 
 Workarounds (verified): explicit `T#(...)::type_id::create(...)`, or omit the dependent param in declarations (`#(.W(32))` matches bare-name create; only valid while the default value is what's wanted).
 

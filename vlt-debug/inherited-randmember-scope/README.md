@@ -1,6 +1,7 @@
 # Verilator bug: `randomize()` on a subclass can't scope inherited `rand` object members
 
 Fork: `Verilator 5.055 devel rev v5.054-65-g4dece87d7` (`~/workspaceconfig/deps/verilator`, uvm-verilator port)
+Re-verified on `v5.054-582-g3b026d650`: **fixed upstream** (V3Scope:120 internal error gone, likely `042072b8c`); the typedef-alias workaround is revertible.
 
 Found while refactoring `stream_reg`'s DV env into a reusable parameterized `stream_env` library: `stream_reg_env_cfg` became a concrete subclass of `stream_env_cfg#(HostDataWidth, DeviceDataWidth)`, and `dv_base_test.sv`'s `cfg.randomize()` then crashed the compiler:
 

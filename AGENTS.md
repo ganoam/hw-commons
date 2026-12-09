@@ -83,7 +83,7 @@ Authored here: `hw/ip/stream_reg/` (pilot IP: RTL, `pre_dv/` ad-hoc TB, `pure_uv
 ## Toolchain and build
 
 - FuseSoC: `/home/ng/workspaceconfig/envs/main/bin/fusesoc` (2.4.8.dev15+g2ed5d3364); edalize 0.6.9.dev33; Python 3.14.
-- Verilator: `/home/ng/workspaceconfig/deps/verilator/bin/verilator`, **the owner's source-built fork** (5.055 devel v5.054-65-g4dece87d7) carrying the uvm-verilator port, NOT a release.
+- Verilator: `/home/ng/workspaceconfig/deps/verilator/bin/verilator`, **the owner's source-built fork** (5.055 devel v5.054-582-g3b026d650) carrying the uvm-verilator port, NOT a release.
   That checkout has its own `AGENTS.md` + `src/AGENTS.md`: read them before touching it.
 - `mold` linker speeds builds; `-CFLAGS -O0`, `-skip-identical`, `-j 16`, ccache are already configured.
   FST dumping: `--trace-fst --trace-structs`.
@@ -105,6 +105,7 @@ Build artifacts: `build/ganoam_dv_stream_reg_sim_0.1/{lint,sim}-verilator`.
 All characterized on the fork above.
 Each dir: README (trigger analysis) + `repros/` (minimal cases, controls that pass) + `rig/` (real-filelist reproducer).
 Bug-report drafts exist for review; **none filed**.
+Re-verified on `v5.054-582`: `output-after-timing`, `const-ref-fork`, `inherited-randmember-scope` fixed upstream (workarounds revertible, not yet reverted); `classrefdtype` partially improved (omitted-decl path fixed, bare-name create still fails); `inherited-param-scope` unchanged.
 
 | Bug ID | Trigger | Workaround sites |
 |---|---|---|

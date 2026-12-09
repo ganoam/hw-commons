@@ -1,6 +1,7 @@
 # Verilator: output automatic task arg bound to a class-task output under `fork`
 
 Fork: `Verilator 5.055 devel rev v5.054-65-g4dece87d7` (`~/workspaceconfig/deps/verilator`, uvm-verilator port)
+Re-verified on `v5.054-582-g3b026d650`: **fixed upstream**, all repros and the real-filelist csr_utils errors pass; the locals+copy-out workarounds are revertible.
 
 The last frontend blocker in the `ganoam:dv:stream_reg_sim` build: 5 sites in `hw/dv/sv/csr_utils/csr_utils_pkg.sv`, all `In instance 'tb.dut'`:
 

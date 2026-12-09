@@ -107,3 +107,11 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 - uvmdvgen md templates swept so generated docs conform: `checklist.md.tpl` + `index.md.tpl` comment blocks and split lines fixed, `README.md.tpl` already clean; verified by rendering a scratch env+agent through `uvmdvgen.py` and scanning the output (`index.md`, agent `README.md` fully clean).
 - Remaining scanner noise in generated `checklist.md` is scanner limitation, not violation: OpenTitan tables lack a leading `|` and linkref defs are consecutive non-terminal lines, so ~217 `[wrap]` hits trip the heuristic while the spec's table exemption applies.
 - `skills-drift-check.py` false positive confirmed: `first_sentence()` cuts at the `". "` inside `"(e.g. `uvm-verilator`)"`; `mdstyle-scan.py` shares the abbreviation blind spot (e.g. `esp.`) plus the table/linkdef gaps above. Hook fix pending in the owner's sweep.
+
+## 2026-12-09: vlt-debug re-verified on verilator v5.054-582
+
+- Verilator fork updated (v5.054-65 -> v5.054-582-g3b026d650, ~517 upstream commits); every `vlt-debug/*/repros/` re-run against the READMEs' expected results.
+- Fixed upstream: `output-after-timing` (all 7 repros pass, csr_utils errors gone from the real filelist), `const-ref-fork` (repro + repro_nested compile and run), `inherited-randmember-scope` (V3Scope:120 internal error gone, likely upstream `042072b8c`).
+- Their workarounds met the documented revert condition: 2 locals+copy-out sites in `csr_utils_pkg.sv`, the `csr_aliasing_seq` by-value signature, the `stream_reg_env_cfg` typedef alias.
+- Still present: `classrefdtype` (bare `T::type_id::create` fails on repro/a/t_min3/t_min3_fix/t_uvm2; the omitted-`#(.W(32))` decl path is fixed; new `%Warning-NONSTD` on bare param-class refs), `inherited-param-scope` (4 FAIL repros unchanged; the adjacent #6814 shape `param_arg.sv` now passes).
+- Rig check: 0 CLASSREFDTYPE on the worked-around dv-lib filelist; warning noise ~1100 -> ~970, all WIDTHTRUNC/WIDTHEXPAND.

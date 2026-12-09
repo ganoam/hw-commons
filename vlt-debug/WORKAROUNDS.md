@@ -18,17 +18,17 @@ When a bug is fixed upstream: verify the reproducer in `vlt-debug/<bug-id>/` pas
 
 | Bug ID | Sites | Status |
 |---|---|---|
-| `classrefdtype` | `hw/dv/sv/dv_base_agent/dv_base_driver.sv` (`sqr_prov_t` typedef) | open, not filed |
+| `classrefdtype` | `hw/dv/sv/dv_base_agent/dv_base_driver.sv` (`sqr_prov_t` typedef) | open, not filed; omitted-decl path fixed on v5.054-582, bare-name create still fails |
 | | `hw/dv/sv/dv_base_agent/dv_base_agent.sv` (`_drv_prov_t`, connect_phase `$cast`) | |
 | | `hw/dv/sv/dv_base_agent/dv_reactive_monitor.sv` (`req/rsp_port_base_t`) | |
 | | `hw/dv/sv/dv_base_agent/dv_reactive_agent.sv` (`_mon_req/rsp_prov_t`) | |
 | | `hw/dv/sv/dv_base_agent/dv_reactive_sequencer.sv` (`item_t`, `rsp_item_t`) | |
 | | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (connect_phase `$cast`) | |
 | | `hw/dv/sv/push_pull_agent/seq_lib/push_pull_device_seq.sv` (`_req` intermediate) | |
-| `inherited-param-scope` | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (`MONITOR_T::REQ_ITEM_T` spelling avoided) | open, not filed |
-| `output-after-timing` | `hw/dv/sv/csr_utils/csr_utils_pkg.sv` (2 sites: `value`/`status`/`data` copy-out locals) | open, not filed; arguably IEEE-strict, not a bug |
-| `const-ref-fork` | `hw/dv/sv/csr_utils/csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk` pass-by-value) | open, not filed |
-| `inherited-randmember-scope` | `hw/ip/stream_reg/dv/env/stream_reg_env_cfg.sv` (typedef instead of subclass) | open, not filed |
+| `inherited-param-scope` | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (`MONITOR_T::REQ_ITEM_T` spelling avoided) | open, not filed; adjacent #6814 shape fixed on v5.054-582 |
+| `output-after-timing` | `hw/dv/sv/csr_utils/csr_utils_pkg.sv` (2 sites: `value`/`status`/`data` copy-out locals) | fixed upstream on v5.054-582; revert pending |
+| `const-ref-fork` | `hw/dv/sv/csr_utils/csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk` pass-by-value) | fixed upstream on v5.054-582; revert pending |
+| `inherited-randmember-scope` | `hw/ip/stream_reg/dv/env/stream_reg_env_cfg.sv` (typedef instead of subclass) | fixed upstream on v5.054-582; revert pending |
 
 Not marked: these are platform gates, not workarounds to revert:
 
