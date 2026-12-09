@@ -3,13 +3,11 @@ title: "STREAM_REG DV document"
 ---
 
 <!-- Copy this file to hw/ip/stream_reg/doc/dv/index.md and make changes as needed.
-For convenience 'stream_reg' in the document can be searched and replaced easily with the
-desired IP (with case sensitivity!). Also, use the testbench block diagram
-located at OpenTitan team drive / 'design verification'
-as a starting point and modify it to reflect your stream_reg testbench and save it
-to hw/ip/stream_reg/doc/dv/tb.svg. It should get linked and rendered under the block
-diagram section below. Please update / modify / remove sections below as
-applicable. Once done, remove this comment before making a PR. -->
+For convenience 'stream_reg' in the document can be searched and replaced easily with the desired IP (with case sensitivity!).
+Also, use the testbench block diagram located at OpenTitan team drive / 'design verification' as a starting point and modify it to reflect your stream_reg testbench and save it to hw/ip/stream_reg/doc/dv/tb.svg.
+It should get linked and rendered under the block diagram section below.
+Please update / modify / remove sections below as applicable.
+Once done, remove this comment before making a PR. -->
 
 ## Goals
 * **DV**
@@ -51,8 +49,8 @@ The following utilities provide generic helper tasks and functions to perform ac
 [list compile time configurations, if any and what are they used for]
 
 ### Global types & methods
-All common types and methods defined at the package level can be found in
-`stream_reg_env_pkg`. Some of them in use are:
+All common types and methods defined at the package level can be found in `stream_reg_env_pkg`.
+Some of them in use are:
 ```systemverilog
 [list a few parameters, types & methods; no need to mention all]
 ```
@@ -92,6 +90,7 @@ The `stream_reg_scoreboard` is primarily used for end to end checking.
 It creates the following analysis ports to retrieve the data monitored by corresponding interface agents:
 * analysis port1:
 * analysis port2:
+
 <!-- explain inputs monitored, flow of data and outputs checked -->
 
 #### Assertions
@@ -110,4 +109,5 @@ $ dvsim $REPO_TOP/hw/ip/stream_reg/dv/stream_reg_sim_cfg.hjson -i stream_reg_smo
 
 ## Testplan
 <!-- TODO: Add the testplan to `/util/build_docs.py`. -->
+
 {{< incGenFromIpDesc "../../data/stream_reg_testplan.hjson" "testplan" >}

@@ -3,13 +3,11 @@ title: "${name.upper()} DV document"
 ---
 
 <!-- Copy this file to hw/ip/${name}/doc/dv/index.md and make changes as needed.
-For convenience '${name}' in the document can be searched and replaced easily with the
-desired IP (with case sensitivity!). Also, use the testbench block diagram
-located at OpenTitan team drive / 'design verification'
-as a starting point and modify it to reflect your ${name} testbench and save it
-to hw/ip/${name}/doc/dv/tb.svg. It should get linked and rendered under the block
-diagram section below. Please update / modify / remove sections below as
-applicable. Once done, remove this comment before making a PR. -->
+For convenience '${name}' in the document can be searched and replaced easily with the desired IP (with case sensitivity!).
+Also, use the testbench block diagram located at OpenTitan team drive / 'design verification' as a starting point and modify it to reflect your ${name} testbench and save it to hw/ip/${name}/doc/dv/tb.svg.
+It should get linked and rendered under the block diagram section below.
+Please update / modify / remove sections below as applicable.
+Once done, remove this comment before making a PR. -->
 
 ${'##'} Goals
 * **DV**
@@ -51,8 +49,8 @@ ${'###'} Compile-time configurations
 [list compile time configurations, if any and what are they used for]
 
 ${'###'} Global types & methods
-All common types and methods defined at the package level can be found in
-`${name}_env_pkg`. Some of them in use are:
+All common types and methods defined at the package level can be found in `${name}_env_pkg`.
+Some of them in use are:
 ```systemverilog
 [list a few parameters, types & methods; no need to mention all]
 ```
@@ -111,6 +109,7 @@ The `${name}_scoreboard` is primarily used for end to end checking.
 It creates the following analysis ports to retrieve the data monitored by corresponding interface agents:
 * analysis port1:
 * analysis port2:
+
 <!-- explain inputs monitored, flow of data and outputs checked -->
 
 ${'####'} Assertions
@@ -129,4 +128,5 @@ $ dvsim $REPO_TOP/hw/ip/${name}/dv/${name}_sim_cfg.hjson -i ${name}_smoke
 
 ${'##'} Testplan
 <!-- TODO: Add the testplan to `/util/build_docs.py`. -->
+
 {{< incGenFromIpDesc "../../data/${name}_testplan.hjson" "testplan" >}
