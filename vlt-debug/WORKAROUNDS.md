@@ -7,16 +7,14 @@ Every source workaround for a Verilator limitation is tagged in-place:
 // Intended: <the code that would be written without the bug>
 ```
 
-`<bug-id>` names a directory in `vlt-debug/` containing a minimal reproducer
-and README. Find all sites:
+`<bug-id>` names a directory in `vlt-debug/` containing a minimal reproducer and README.
+Find all sites:
 
 ```sh
 grep -rn "VLT-WORKAROUND" hw/
 ```
 
-When a bug is fixed upstream: verify the reproducer in `vlt-debug/<bug-id>/`
-passes, restore the "Intended:" code at each site below, delete the marker,
-and update the status here.
+When a bug is fixed upstream: verify the reproducer in `vlt-debug/<bug-id>/` passes, restore the "Intended:" code at each site below, delete the marker, and update the status here.
 
 | Bug ID | Sites | Status |
 |---|---|---|
@@ -32,9 +30,8 @@ and update the status here.
 | `const-ref-fork` | `hw/dv/sv/csr_utils/csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk` pass-by-value) | open, not filed |
 | `inherited-randmember-scope` | `hw/ip/stream_reg/dv/env/stream_reg_env_cfg.sv` (typedef instead of subclass) | open, not filed |
 
-Not marked — these are platform gates, not workarounds to revert:
+Not marked: these are platform gates, not workarounds to revert:
 
-- `` `ifdef VERILATOR `` feature gates (`prim_assert.sv`, `pins_if.sv`,
-  `dv_fcov_macros.svh`, `tlul_assert.sv`, `prim_lfsr.sv`, ...)
-- `/* verilator lint_off */` pragmas — normal lint control
-- `deps/uvm-verilator/` — the port itself; its changes belong upstream
+- `` `ifdef VERILATOR `` feature gates (`prim_assert.sv`, `pins_if.sv`, `dv_fcov_macros.svh`, `tlul_assert.sv`, `prim_lfsr.sv`, ...)
+- `/* verilator lint_off */` pragmas: normal lint control
+- `deps/uvm-verilator/`: the port itself; its changes belong upstream

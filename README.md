@@ -1,7 +1,6 @@
 # hw-commons - Design Verification Methodology, Infrastructure and IP library
 
-A reusable DV **methodology + infrastructure + primitive-IP library**,
-built as an **independent framework on top of the lowRISC/OpenTitan baseline.**
+A reusable DV **methodology + infrastructure + primitive-IP library**, built as an **independent framework on top of the lowRISC/OpenTitan baseline.**
 
 - Aims to provide a project-independent library of fully verified IP
 - Uses open-source tools only (OpenTitan uses vcs simulator, we will try to use verilator)
@@ -34,8 +33,7 @@ built as an **independent framework on top of the lowRISC/OpenTitan baseline.**
 ---
 ## The plan
 
-- ✔ **Baseline**:  lowRISC methodology, libraries, generators vendored;
-    FuseSoC + Verilator flow up, scratch benches running
+- ✔ **Baseline**:  lowRISC methodology, libraries, generators vendored; FuseSoC + Verilator flow up, scratch benches running
 - ▸ **Pilot**: `stream_reg`
     - ✔ Pure-UVM testbench running
     - ✔ First module to exercise the opentitan flow
@@ -53,23 +51,19 @@ built as an **independent framework on top of the lowRISC/OpenTitan baseline.**
 
 ## Getting Started
 
-Clone this repository including its submodules (`git clone --recursive`,
-or `git submodule update --init` in an existing clone). The submodule in
-`deps/uvm-verilator` provides the UVM package required by the UVM
-testbenches. `deps/scripts` provides git utility scripts and hooks.
-`deps/workflows` provides the shared agent workflow docs (rules,
-recipes, tricks).
+Clone this repository including its submodules (`git clone --recursive`, or `git submodule update --init` in an existing clone).
+The submodule in `deps/uvm-verilator` provides the UVM package required by the UVM testbenches.
+`deps/scripts` provides git utility scripts and hooks.
+`deps/workflows` provides the shared agent workflow docs (rules, recipes, tricks).
 
-Once per clone, run the hook setup to point git at the hooks shipped in
-`deps/scripts/git-hooks/`:
+Once per clone, run the hook setup to point git at the hooks shipped in `deps/scripts/git-hooks/`:
 
 ```console
 $ deps/scripts/git-util/setup-git-hooks.sh
 ```
 
-This sets `core.hooksPath` relative to the repo root, so submodule
-updates refresh the hooks automatically. If the submodule is not
-checked out, the hooks silently do not run.
+This sets `core.hooksPath` relative to the repo root, so submodule updates refresh the hooks automatically.
+If the submodule is not checked out, the hooks silently do not run.
 
 Install FuseSoC and edalize into a Python virtual environment:
 
@@ -82,15 +76,13 @@ $ pip install fusesoc edalize
 Install Verilator separately, as described in https://verilator.org.
 Make sure to build from source using the most recent upstream master branch.
 
-Then run one of the Verilator testbenches, e.g. the ad-hoc `stream_reg`
-testbench (builds and runs, ends with `TEST PASSED`):
+Then run one of the Verilator testbenches, e.g. the ad-hoc `stream_reg` testbench (builds and runs, ends with `TEST PASSED`):
 
 ```console
 $ fusesoc --cores-root=. run --target=sim ganoam:pre_dv:stream_reg_tb
 ```
 
-or the pure-UVM `stream_reg` testbench (requires the `deps/uvm-verilator`
-submodule):
+or the pure-UVM `stream_reg` testbench (requires the `deps/uvm-verilator` submodule):
 
 ```console
 $ fusesoc --cores-root=. run --target=sim ganoam:uvm_pure:stream_reg_tb
@@ -102,18 +94,14 @@ $ fusesoc --cores-root=. run --target=sim ganoam:uvm_pure:stream_reg_tb
 
 ## Attribution
 
-The content of this repo heavily builds upon, and is in some cases directly
-taken from [lowRISC](https://github.com/lowRISC) repositories
-(lowRISC contributors:  see `NOTICE` and the license texts in `LICENSES/`).
-It serves as the baseline on which an independent DV methodology is
-being built. Future work may modify and / or build upon the lowRISC work.
-The full git history of all files will remain available, documenting original
-work and modifications.
+The content of this repo heavily builds upon, and is in some cases directly taken from [lowRISC](https://github.com/lowRISC) repositories (lowRISC contributors:  see `NOTICE` and the license texts in `LICENSES/`).
+It serves as the baseline on which an independent DV methodology is being built.
+Future work may modify and / or build upon the lowRISC work.
+The full git history of all files will remain available, documenting original work and modifications.
 
-The following table indicates the extent of the initial direct copy from the
-lowrisc repositories, and the license covering each part. License texts are
-provided in `LICENSES/`. Content originating in this repository (original
-work) is Apache-2.0.
+The following table indicates the extent of the initial direct copy from the lowrisc repositories, and the license covering each part.
+License texts are provided in `LICENSES/`.
+Content originating in this repository (original work) is Apache-2.0.
 
 | Path | Description | Provenance | License |
 |------|-------------|------------|---------|
@@ -133,11 +121,9 @@ work) is Apache-2.0.
 
 ### Import history
 
-Running index of vendored imports: `git filter-repo` rounds merged
-with `--allow-unrelated-histories` (later flattened by rebase). The
-upstream SHA is the tip of the filtered history: the newest upstream
-commit touching the imported paths at import time. Add a row for each
-new import.
+Running index of vendored imports: `git filter-repo` rounds merged with `--allow-unrelated-histories` (later flattened by rebase).
+The upstream SHA is the tip of the filtered history: the newest upstream commit touching the imported paths at import time.
+Add a row for each new import.
 
 | Import date | Source repository | Upstream SHA | Imported paths |
 |-------------|-------------------|--------------|----------------|

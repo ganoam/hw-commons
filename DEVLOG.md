@@ -97,3 +97,11 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 ## 2026-12-09 [inferred from git log]: .gitprivate extended
 
 - owner: a second private path registered in `.gitprivate` and its file added; commit tagged `publish-base`, `private` one ahead of `mirror/private` (unpushed).
+
+## 2026-12-09: MdStyle sweep + agent-docs upkeep
+
+- AGENTS.md preamble synced verbatim to `deps/workflows/agents/template.md`; stale repo sections fixed: docs list, `main`/`mirror` branching model, `git-util` tooling, dead `OT-ROADMAP`/`debug.md`/`plan.md` refs retargeted to `ROADMAP.md`, `ot-filtered` remote dropped.
+- `recipes/README.md` created (index covering `dv-library-extraction` + `uvm-on-verilator`); `README.md` gained the `deps/workflows` submodule row.
+- MdStyle sweep across all authored, non-generated docs (README, ROADMAP, AGENTS, both recipes, `vlt-debug/` READMEs + WORKAROUNDS, `dependency-tree.md`): one sentence per line, em/en-dashes replaced with colons/commas/parens; ~650 scanner hits cleared.
+- `dependency-tree.md` fenced as a code block (verbatim `fusesoc` output, not prose); `[multi]` hits inside table rows left per the table exemption.
+- `skills-drift-check.py` false positive confirmed: `first_sentence()` cuts at the `". "` inside `"(e.g. `uvm-verilator`)"`; `mdstyle-scan.py` shares the abbreviation blind spot (e.g. `esp.`). Hook fix pending in the owner's sweep.

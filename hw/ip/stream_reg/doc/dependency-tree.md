@@ -1,3 +1,6 @@
+# stream_reg_sim dependency tree
+
+```
 ganoam:dv:stream_reg_sim:0.1
 ├── ganoam:dv:stream_reg_sva:0.1
 ├── ganoam:dv:stream_reg_test:0.1
@@ -17,3 +20,4 @@ ganoam:dv:stream_reg_sim:0.1
 │                   └── lowrisc:virtual_constants:top_pkg
 ├── ganoam:dv:uvm_pkg
 └── ganoam:ip:stream_reg:0 → prim:assert
+```
