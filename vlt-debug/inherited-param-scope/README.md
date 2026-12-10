@@ -80,11 +80,12 @@ Related, probably the same mechanism (inherited params under an explicitly speci
 
 - **verilator/verilator#6814** (closed 2026-11, fixed): inherited type params used as `#(...)` arguments in the derived class (`extends drv#(my_item)` + `port#(REQ,RSP)` member) fails with `Parameter type pin value isn't a type` + `PARSEREF` internal error.
   Reproduced on this fork (`param_arg.sv`): now passes.
-- **#5833** (closed 2026-10, fixed): `BUSTYPE::type_id` through a type param, same LinkDot/V3Param tension around `::`-through-param resolution.
+- **#5833** (closed 2026-10 as not planned): `BUSTYPE::type_id` through a type param, same `::`-through-param family; the exact case still fails upstream, deprioritized once its UVM sponsor case started working.
+  kbieganski's analysis there (LinkDot links through the default parameter; default instances survive past V3Param) matches the resolution map observed here.
 - **#7000** (closed, fixed): `X::td_t` typedef access through a forwarded type param (interfaces).
 
-Could not find an upstream report of this exact shape (param-as-`::`-scope vs explicit spec).
-As of v5.054-582 every previously-filed cousin is fixed while this shape still fails: it needs a new report (draft: `report.md`).
+Could not find an upstream report of this exact shape (param-as-`::`-scope vs explicit spec): filed as [verilator/verilator#9569](https://github.com/verilator/verilator/issues/9569) on 2026-12-10 (submitted text: `report.md`).
+Every previously-filed cousin is fixed as of v5.054-582.
 
 ## Repro index (`repros/`)
 
@@ -98,7 +99,7 @@ Run each: `verilator --lint-only <file> --top-module tb` (no `--timing` needed)
 | `two_level.sv` | FAIL | redeclare+forward chain, the real dv-agent shape |
 | `e_scope.sv` | FAIL | `e::MONITOR_T::` concrete specialized name can't reach the param |
 | `through_concrete.sv` | FAIL | `f extends e` (concrete base): the taint is transitive |
-| `spec_scope_misbind.sv` | clean, wrong binding | `base#(empty)::P::` silently binds DEFAULT (`$bits` check) |
+| `spec_scope_misbind.sv` | clean, wrong binding | `base#(alt_mon)::P::` silently binds DEFAULT (`$bits` check) |
 | `param_arg.sv` | clean | #6814 shape: params as `#()` args, fixed upstream on v5.054-582 |
 | `ctrl_default.sv` | clean | `extends base` (no spec), same typedef works |
 | `ctrl_spec_scope.sv` | clean, vacuous | `B#(mon)::P::` resolves, but arg == default: no binding signal |

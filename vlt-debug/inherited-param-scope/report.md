@@ -1,9 +1,11 @@
 # Inherited type param unusable as `::` scope under explicit base specialization
 
+Filed upstream as [verilator/verilator#9569](https://github.com/verilator/verilator/issues/9569) on 2026-12-10; this file keeps the submitted text.
+
 ## Description
 
-A type inherited from an explicitly specialized base class fails to resolve.
-`MONITOR_T::` is not resolved as typedef but treated directly as package/class name.
+A type parameter inherited from an explicitly specialized base class cannot serve as the scope of `::` to name a member type.
+The parameter name is looked up as a package/class and not found.
 
 ## Minimal Reproducer
 
@@ -21,12 +23,12 @@ endclass
 
 // variations of extended class declarations: all failing
 class bad extends base #(mon);                 // variation: named bind, FAIL
-class bad extends base #(.MONITOR_T(mon));     // variation: named bind, FAIL
-class bad #(type M2 = mon) extends base #(M2); // variation: cascade type param, FAIL
+// class bad extends base #(.MONITOR_T(mon));     // variation: named bind, FAIL
+// class bad #(type M2 = mon) extends base #(M2); // variation: cascade type param, FAIL
 
-  typedef MONITOR_T mon_t;          // OK: direct reference to type param
-  typedef MONITOR_T::ITEM_T item_t; // FAIL: reference to inherited type through bare type param
-  typedef bad::MONITOR_T::ITEM_T item_t; // FAIL: reference type param through specialized class name
+  typedef MONITOR_T mon_t;               // OK: direct reference to type param
+  typedef MONITOR_T::ITEM_T item_t;      // FAIL (variation): reference to inherited type through bare type param
+  // typedef bad::MONITOR_T::ITEM_T item_t; // FAIL (variation): reference type param through self-reference
   item_t x;
 endclass
 
@@ -46,7 +48,7 @@ endmodule
 // clean compile.
 ```
 
-- Silent wrong binding: Compiles without error. Instantiation resolves typedef carried by explicit specialization class to default specialization
+- SILENT wrong binding: Compiles without error. Instantiation resolves typedef carried by explicit specialization class to default specialization
 
 ```systemverilog
 class mon;
@@ -191,9 +193,15 @@ endmodule
 ## Original Context
 
 Found experimenting with UVM libs on verilator: Specializing TLM analysis port in `agent` class with inherited `MONITOR_T::ITEM_T`.
-AI assisted Bug isolation: [here]
+AI assisted Bug isolation: [here](ganoam/hw-commons/vlt-debug/inherited-param-scope)
+
+## Related Issues
+
+- verilator/verilator#6814 (fixed): inherited type params used as #(...) arguments faied with `%Error: Parameter type pin value isn't a type` and `Internal Error: AstNode is not of expected type, but instead has type 'PARSEREF'`
+- verilator/verilator#7000 (fixed): similar symptoms, interface-specific.
+- verilator/verilator#5833 (deferred): Looks to be the same problem, surfacing in uvm_object factory code.
 
 
-## Version
+## Environment
 
-Verilator 5.055 devel rev v5.054-582-g3b026d650
+Verilator 5.055 devel rev v5.054-582-g3b026d650 on Ubuntu 26.04 (7.0.0-44-generic)

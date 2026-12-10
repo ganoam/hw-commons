@@ -1,9 +1,12 @@
-// SILENT WRONG BINDING (compiles, no error). The explicit-specialization
-// spelling B#(args)::P::member IGNORES 'args': MONITOR_T resolves to its
-// declared default 'mon', not the spelled 'empty'.
-// Discriminator: mon::REQ_ITEM_T is 32 bits, empty::REQ_ITEM_T is 8.
-// The $error below fires iff the typedef picked the default binding.
-// ctrl_spec_scope.sv "passed" only because its argument equals the default.
+// SILENT WRONG BINDING (compiles, no error): the explicit-specialization
+// spelling B#(args)::P::member resolves the parameter's DEFAULT binding:
+// 'mon' here, not the spelled 'alt_mon'.
+// Discriminator: mon::REQ_ITEM_T is 32 bits, alt_mon::REQ_ITEM_T is 8; the
+// $error fires iff the typedef picked the default (it does: W=32).
+// The lookup is eager through the default and falls back to the
+// specialization only on a miss: with 'mon' empty (no REQ_ITEM_T member) the
+// same typedef binds 'alt_mon' correctly. ctrl_spec_scope.sv "passed" only
+// because its argument equals the default.
 class mon;
   typedef logic [31:0] REQ_ITEM_T;
 endclass

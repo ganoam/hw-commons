@@ -8,16 +8,23 @@ class mon;
   typedef logic [31:0] REQ_ITEM_T;
 endclass
 
+class empty;
+  typedef logic [7:0] REQ_ITEM_T;
+endclass
+
 class base #(type MONITOR_T = mon);
   MONITOR_T m;
 endclass
 
-class bad extends base #(mon);
-  typedef MONITOR_T mon_t;
+class e extends base #(empty);
 endclass
 
+class f extends e;
+  typedef MONITOR_T::REQ_ITEM_T req_item_t;
+  req_item_t x;
+endclass
 
 module tb;
-  bad b;
-  initial b = new();
+  f v;
+  initial v = new();
 endmodule

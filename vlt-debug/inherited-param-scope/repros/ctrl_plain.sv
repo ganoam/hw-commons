@@ -11,6 +11,7 @@ endclass
 
 class ok extends base #(mon);
   MONITOR_T m2;        // inherited type param as a plain type: OK
+  typedef MONITOR_T mon_t;  // inherited type param as typedef target: OK
   bit [W-1:0] v;       // inherited value param: OK
 endclass
 
