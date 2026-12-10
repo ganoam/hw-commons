@@ -1,9 +1,10 @@
-// FAIL (different error): upstream verilator/verilator#6814 shape.
-// Inherited type params used as '#(...)' arguments in the derived class:
-//   %Error: Parameter type pin value isn't a type: Param '__paramNumberN'
+// PASS since v5.054-582 (upstream verilator/verilator#6814 fixed): inherited
+// type params used as '#(...)' arguments in the derived class.
+// Formerly: %Error: Parameter type pin value isn't a type: Param '__paramNumberN'
 //   + Internal Error: AstNode is not of expected type, but instead has type 'PARSEREF'
 // Probably the same mechanism: under an explicitly specialized base,
 // references to inherited params don't resolve through the specialization.
+// Kept as a control: the param-as-scope shape this directory covers survives.
 class item;
 endclass
 

@@ -1,6 +1,8 @@
-// FAIL: the param can be declared two levels up — nearest explicitly-
-// specialized ancestor is what matters. Mimics
-// dv_base_agent <- dv_reactive_agent <- push_pull_agent forwarding.
+// FAIL: same trigger as repro.sv, with the param forwarded through a
+// redeclare-and-bind chain. 'leaf' resolves MONITOR_T to 'mid's OWN
+// redeclared param (one level up, specialized base); only the BINDING runs
+// two levels ('mid' forwards it into 'base').
+// Mimics dv_base_agent <- dv_reactive_agent <- push_pull_agent forwarding.
 class mon;
   typedef int REQ_ITEM_T;
 endclass

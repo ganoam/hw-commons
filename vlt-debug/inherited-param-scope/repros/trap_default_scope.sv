@@ -1,9 +1,13 @@
-// PASS — but silently resolves the WRONG type. 'base::MONITOR_T' looks up the
-// parameter in the GENERIC class, i.e. its DEFAULT binding ('mon'), ignoring
-// the specialization the derived class actually used ('empty'). If it had
-// respected the specialization, 'empty::REQ_ITEM_T' would not exist and this
-// would error. Do not use 'B::P::member' as a workaround unless the default
-// binding is what is wanted — use 'B#(args)::P::member' (ctrl_spec_scope.sv).
+// PASS: correct resolution of what was spelled, wrong type for the intent.
+// 'base::MONITOR_T' names the GENERIC class: an unspecialized parameterized
+// class reference denotes the default specialization, so this is 'mon'
+// ('mon::REQ_ITEM_T' = int). 'e extends base#(empty)' binds e's inherited
+// param; it does not retarget the global name 'base'.
+// A programmer meaning "the param my base was specialized with" gets the
+// default binding with no error. But 'B#(args)::P::member' is NOT the fix
+// either: it also binds the default (spec_scope_misbind.sv). The only sound
+// spellings are the concrete bound class ('empty::REQ_ITEM_T') or an own
+// (shadowing) param.
 class mon;
   typedef int REQ_ITEM_T;
 endclass

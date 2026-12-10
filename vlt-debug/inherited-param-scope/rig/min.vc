@@ -60,4 +60,4 @@
 ../../../hw/dv/sv/push_pull_agent/push_pull_if.sv
 ../../../hw/dv/sv/push_pull_agent/push_pull_agent_pkg.sv
 
-min_tb.sv
+../repros/param_arg.sv
