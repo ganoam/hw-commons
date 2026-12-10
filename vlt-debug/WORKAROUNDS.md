@@ -25,7 +25,7 @@ When a bug is fixed upstream: verify the reproducer in `vlt-debug/<bug-id>/` pas
 | | `hw/dv/sv/dv_base_agent/dv_reactive_sequencer.sv` (`item_t`, `rsp_item_t`) | |
 | | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (connect_phase `$cast`) | |
 | | `hw/dv/sv/push_pull_agent/seq_lib/push_pull_device_seq.sv` (`_req` intermediate) | |
-| `inherited-param-scope` | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (`MONITOR_T::REQ_ITEM_T` spelling avoided) | open, not filed; adjacent #6814 shape fixed on v5.054-582 |
+| `inherited-param-scope` | `hw/dv/sv/push_pull_agent/push_pull_agent.sv` (`MONITOR_T::REQ_ITEM_T` spelling avoided; site removed by in-flight classrefdtype revert) | open; filed upstream as verilator/verilator#9569 (2026-12-10) |
 | `output-after-timing` | `hw/dv/sv/csr_utils/csr_utils_pkg.sv` (2 sites: `value`/`status`/`data` copy-out locals) | fixed upstream on v5.054-582; revert pending |
 | `const-ref-fork` | `hw/dv/sv/csr_utils/csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk` pass-by-value) | fixed upstream on v5.054-582; revert pending |
 | `inherited-randmember-scope` | `hw/ip/stream_reg/dv/env/stream_reg_env_cfg.sv` (typedef instead of subclass) | fixed upstream on v5.054-582; revert pending |

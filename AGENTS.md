@@ -104,13 +104,12 @@ Build artifacts: `build/ganoam_dv_stream_reg_sim_0.1/{lint,sim}-verilator`.
 
 All characterized on the fork above.
 Each dir: README (trigger analysis) + `repros/` (minimal cases, controls that pass) + `rig/` (real-filelist reproducer).
-Bug-report drafts exist for review; **none filed**.
 Re-verified on `v5.054-582`: `output-after-timing`, `const-ref-fork`, `inherited-randmember-scope` fixed upstream (workarounds revertible, not yet reverted); `classrefdtype` partially improved (omitted-decl path fixed, bare-name create still fails); `inherited-param-scope` unchanged.
 
 | Bug ID | Trigger | Workaround sites |
 |---|---|---|
 | `classrefdtype` | Dependent default param + omitted specialization → broken type identity: `expects CLASSREFDTYPE 'X', got CLASSREFDTYPE 'X'`; also rejects legal `connect()` of imp classes (upstream #8588). Fix: explicit `#(...)` + provider-side typedefs + `$cast`. | 7 sites in `dv_base_agent/` and `push_pull_agent/` |
-| `inherited-param-scope` | Inherited type param unusable as `::` scope in type context under explicitly specialized base; `B::P` silently binds the *default* param (silent wrong-type hazard, #6814 related). | avoided spelling in `push_pull_agent.sv` |
+| `inherited-param-scope`: filed as #9569 | Inherited type param unusable as `::` scope once bound through `#(...)`: fails via bare name, concrete `e::`, and transitively; `B::P` (legal generic-name semantics) and `B#(args)::P` (silently wrong) both bind the *default* param (#6814 related). | avoided spelling in `push_pull_agent.sv` (removed by in-flight classrefdtype revert) |
 | `output-after-timing` | IEEE §13.2.2: automatic-task output formals bound into timed class-task outputs under `fork` rejected (arguably strict check, not a bug). Fix: locals + copy-out after `join`. | 2 sites in `csr_utils_pkg.sv` |
 | `const-ref-fork` | Codegen: `const ref` queue captured by outer fork + inner `join_none` → non-const `&` in `__Vfork` → g++ "discards qualifiers". Fix: pass by value. | `csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk`) |
 | `inherited-randmember-scope` | `.randomize()` on handle typed as concrete subclass of parameterized base with `rand` object member + constraints → `V3Scope.cpp:120` internal error. Fix: typedef alias instead of subclass (costs per-IP factory registration). | `stream_reg_env_cfg.sv` |

@@ -21,6 +21,7 @@ Low effort, high value; shrinks the workaround list permanently.
       - automatic-task output formals written from class tasks under fork
       - `const ref` queue captured by nested `join_none` processes
       - time-zero `@event` race in `clk_rst_if` (`.triggered` fix)
+      - (filed) inherited type param as `::` scope under explicit specialization: verilator/verilator#9569
 - [ ] `uvm-verilator` fork fixes:
       - `uvm_pkg.core`: compile `src/dpi/uvm_dpi.cc` as `cppSource` (unity TU), keep the rest `is_include_file`
       - document the required `--vpi` flag (VPI is needed by `uvm_hdl_*`, `uvm_cmdline_processor`, `uvm_hdl_polling`)

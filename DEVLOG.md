@@ -115,3 +115,13 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 - Their workarounds met the documented revert condition: 2 locals+copy-out sites in `csr_utils_pkg.sv`, the `csr_aliasing_seq` by-value signature, the `stream_reg_env_cfg` typedef alias.
 - Still present: `classrefdtype` (bare `T::type_id::create` fails on repro/a/t_min3/t_min3_fix/t_uvm2; the omitted-`#(.W(32))` decl path is fixed; new `%Warning-NONSTD` on bare param-class refs), `inherited-param-scope` (4 FAIL repros unchanged; the adjacent #6814 shape `param_arg.sv` now passes).
 - Rig check: 0 CLASSREFDTYPE on the worked-around dv-lib filelist; warning noise ~1100 -> ~970, all WIDTHTRUNC/WIDTHEXPAND.
+
+## 2026-12-10: vlt-debug: inherited-param-scope trigger re-characterized
+
+- Recheck of the "trap" spellings (owner challenge): `base::MONITOR_T` resolving the default is correct generic-name semantics, not a defect; but `base#(empty)::MONITOR_T` also binds the default, so `B#(args)::P` silently ignores its specialization args and `ctrl_spec_scope`'s PASS was vacuous.
+- Widened the failure map: `e::MONITOR_T::` (concrete specialized name, inside or out) fails identically, and the taint is transitive (`f extends e` with a concrete base still fails): the trigger is "param bound via `#(...)` in its resolution history", not "own extends clause specialized".
+- New repros: `e_scope.sv`, `through_concrete.sv`, `spec_scope_misbind.sv` (`$bits` discriminator).
+- Corrected repro comments: `ctrl_spec_scope` (vacuous binding check), `trap_default_scope` (correct resolution, wrong intent), `two_level` (binding forwarded two levels, param declared one), `param_arg` (#6814 fixed upstream).
+- `inherited-param-scope/README.md` reworked around a resolution map; only sound workaround spellings: the concrete bound class or an own param; run line dropped `--timing` (unneeded).
+- AGENTS.md catalog row updated.
+- owner: filed the `inherited-param-scope` report upstream as verilator/verilator#9569 (label `new`, Backlog); `report.md` keeps the submitted text, linked from the bug README and `WORKAROUNDS.md`.
