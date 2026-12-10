@@ -17,7 +17,7 @@ Workaround catalog lives in `vlt-debug/` with minimal reproducers.
 Low effort, high value; shrinks the workaround list permanently.
 
 - [ ] File Verilator bug reports from `vlt-debug/` reproducers:
-      - dependent-specialization identity failures (`uvm_factory` type paths)
+      - (tracked) dependent-specialization identity failures (`uvm_factory` type paths): verilator/verilator#8588, comment posted 2026-12-10
       - automatic-task output formals written from class tasks under fork
       - `const ref` queue captured by nested `join_none` processes
       - time-zero `@event` race in `clk_rst_if` (`.triggered` fix)

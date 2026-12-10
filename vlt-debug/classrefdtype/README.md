@@ -27,21 +27,22 @@ c = comp_c#()::type_id::create();   // ERROR too — NONSTD's #() hint doesn't h
 Default specialization `comp_c` / `comp_c#()` = `comp_c#(32, W)`, keyed on the formal, distinct from `comp_c#(32,32)`.
 
 Upstream: **verilator/verilator#8588** (open, filed by lowRISC collaborator, same bug, direct-assignment repro; verified still reproducing on v5.054-582).
-Our report adds: the `T::type_id::create` surface (how OpenTitan `push_pull_agent` hits it) and that `#()` doesn't fix it.
-Related: #7892 (open, still live on v5.054-582), #7979 (open); #5833 (the `BUSTYPE::type_id` default-param case) is closed/fixed and a different mechanism.
+Our comment (posted 2026-12-10, `report.md`) adds: the `T::type_id::create` surface (how OpenTitan `push_pull_agent` hits it), verified over three specialization spellings (bare and `#(32)` fail, `#(32,32)` works).
+Related: #7892 (open, still live on v5.054-582), #7979 (open); #5833 (the `BUSTYPE::type_id` default-param case) is closed as not planned, its exact case still failing, and a different mechanism.
 
 Workarounds (verified): explicit `T#(...)::type_id::create(...)`, or omit the dependent param in declarations (`#(.W(32))` matches bare-name create; only valid while the default value is what's wanted).
 
-## Unresolved trigger: the connect() errors
+## Resolved: the connect() errors
 
-Five errors, all "In instance 'tb.dut'":
+On v5.054-65, five errors, all noted "In instance 'tb.dut'":
 
-- `dv_base_agent.sv:84`: `driver.seq_item_port.connect(sequencer.seq_item_export)`
-- `dv_reactive_agent.sv:54,57`, `push_pull_agent.sv:40`: `*_analysis_port.connect(*_analysis_fifo.analysis_export)`
-- `push_pull_device_seq.sv:57`: `p_sequencer.req_analysis_fifo.get(req)` (identical-print shape)
+- `dv_base_agent.sv`: `driver.seq_item_port.connect(sequencer.seq_item_export)`
+- `dv_reactive_agent.sv` (x2), `push_pull_agent.sv`: `*_analysis_port.connect(*_analysis_fifo.analysis_export)`
+- `push_pull_device_seq.sv`: `p_sequencer.req_analysis_fifo.get(req)` (identical-print shape)
 
-NOT reproduced in isolation.
-Leading hypothesis: specialization identity splits across *module-instance elaboration context*: every error is inside `tb.dut`.
+**Fixed on v5.054-582** (verified 2026-12-10): every workaround site reverted to plain `connect()`/`get(req)`, the agent created inside a `dut` module instance under `min_tb` (the `tb.dut` elaboration context), rig lint clean of CLASSREFDTYPE.
+The "In instance" note was elaboration decoration, not the trigger: the arg checks hit the same formal-keyed specialization-identity split as the omitted-decl path, fixed upstream together.
+The connect()/`get()` workaround sites are revertible.
 
 ## Repro index (`repros/`)
 
@@ -77,7 +78,7 @@ verilator --lint-only +define+UVM -f min.vc --top-module min_tb
 
 Tried in min_tb, all clean (no CLASSREFDTYPE): standalone `push_pull_agent#(32,32)` via `new`; bare `push_pull_agent::type_id::create` (reproduces only the #8588 assign error, no connect errors); env-class (`class min_env #(parameter int DataWidth=32) extends uvm_env`) member `agt` created via explicit `push_pull_agent#(.)::type_id::create`.
 
-Next hypothesis to test: instantiate the agent inside a `dut` module *instance* under `tb`: real errors all note "In instance 'tb.dut'", the one context not yet replicated.
+The `dut`-instance hypothesis is tested and refuted: agent created inside `module dut` instanced by `min_tb` (the `tb.dut` elaboration context), all connect()/get() workarounds reverted to plain spelling, still clean on v5.054-582 (the whole surface is fixed; see "Resolved" above).
 
 ## Fix sites applied (stream_reg_sim)
 
@@ -101,3 +102,5 @@ Strategy: every `port.connect(export)` / `fifo.get(item)` argument whose type sp
 
 Result: all CLASSREFDTYPE / param-scope errors cleared.
 Remaining build blocker: 5 unrelated `csr_utils_pkg.sv` errors ("output automatic variable of a task after a timing control", IEEE 1800-2023 13.2.2, a Verilator --timing restriction; pre-existing, next to fix).
+
+Status on v5.054-582: every site in this section is revertible (plain `connect()`/`get(req)` verified clean in the rig under `dut`-instance context).

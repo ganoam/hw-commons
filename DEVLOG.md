@@ -125,3 +125,10 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 - `inherited-param-scope/README.md` reworked around a resolution map; only sound workaround spellings: the concrete bound class or an own param; run line dropped `--timing` (unneeded).
 - AGENTS.md catalog row updated.
 - owner: filed the `inherited-param-scope` report upstream as verilator/verilator#9569 (label `new`, Backlog); `report.md` keeps the submitted text, linked from the bug README and `WORKAROUNDS.md`.
+
+## 2026-12-10: classrefdtype connect() surface verified dead on v5.054-582
+
+- Tested the last unminimized surface: restored plain `connect()`/`get(req)` at all five former failure sites (`dv_base_agent.sv`, `dv_reactive_agent.sv` x2, `push_pull_agent.sv`, `push_pull_device_seq.sv`) and created the agent inside a `dut` module instance under `min_tb`, the "In instance 'tb.dut'" context never before replicated.
+- Rig lint clean: 0 CLASSREFDTYPE. The instance-context note was elaboration decoration, not the trigger; the connect()/`get()` failures were the same formal-keyed spec-identity split as the omitted-decl path, fixed upstream together.
+- The connect()/get() workaround sites are revertible; classrefdtype README's trigger section marked Resolved, `WORKAROUNDS.md` status updated, and the #8588 comment draft (`report.md`) dropped its stale connect() paragraph.
+- owner: posted the classrefdtype comment on verilator/verilator#8588 (`T::type_id::create` surface, three-variant reproducer: bare and `#(32)` fail, `#(32,32)` works); `report.md` keeps the submitted text.

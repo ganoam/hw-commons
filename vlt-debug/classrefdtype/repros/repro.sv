@@ -15,7 +15,8 @@ endclass
 module tb;
   comp_c #(32, 32) c;
   initial begin
-    c = comp_c::type_id::create();      // default specialization -> fails
-    // c = comp_c#(32, 32)::type_id::create();  // explicit params -> works
+    c = comp_c::type_id::create();             // default specialization -> fails
+    // c = comp_c#(32)::type_id::create();     // free parameter specialized, dependent parameter derived -> fails
+    // c = comp_c#(32, 32)::type_id::create(); // both params explicit -> works
   end
 endmodule
