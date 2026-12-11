@@ -4,3 +4,8 @@ lazyverilog.toml
 dump.fst
 toplevels.list
 vcode.f
+
+obj_dir
+**/obj_dir
+__pycache__
+**/__pycache__
