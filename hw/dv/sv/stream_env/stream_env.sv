@@ -3,12 +3,15 @@
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.
 // SPDX-License-Identifier: Apache-2.0
 
-class stream_env #(parameter int DataWidth = 32)
-  extends dv_base_env #(
-    .CFG_T              (stream_env_cfg#(DataWidth)),
-    .COV_T              (stream_env_cov#(DataWidth)),
-    .VIRTUAL_SEQUENCER_T(stream_virtual_sequencer#(DataWidth)),
-    .SCOREBOARD_T       (stream_scoreboard#(DataWidth))
+class stream_env #(parameter int DataWidth = 32,
+                   type CFG_T               = stream_env_cfg,
+                   type VIRTUAL_SEQUENCER_T = stream_virtual_sequencer,
+                   type SCOREBOARD_T        = stream_scoreboard,
+                   type COV_T               = stream_env_cov
+ ) extends dv_base_env #(.CFG_T              (CFG_T),
+                         .COV_T              (COV_T),
+                         .VIRTUAL_SEQUENCER_T(VIRTUAL_SEQUENCER_T),
+                         .SCOREBOARD_T       (SCOREBOARD_T)
   );
   `include "uvm_macros.svh"
   `include "dv_macros.svh"
