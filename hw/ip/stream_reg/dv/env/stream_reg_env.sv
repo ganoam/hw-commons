@@ -4,8 +4,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 class stream_reg_env extends stream_env #(.DataWidth(DataWidth),
-                                          .CFG_T(stream_reg_env_cfg));
-
+                                          .CFG_T(stream_reg_env_cfg),
+                                          .COV_T(stream_reg_cov));
   `include "uvm_macros.svh"
   `include "dv_macros.svh"
 

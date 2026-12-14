@@ -11,7 +11,9 @@
 
 class stream_env_cov #(parameter int DataWidth = 32)
   extends dv_base_env_cov #(.CFG_T(stream_env_cfg#(DataWidth)));
-  `uvm_component_param_utils(stream_env_cov#(DataWidth))
+
+  `include "uvm_macros.svh"
+  `uvm_component_param_utils(stream_env_cov#(.DataWidth(DataWidth)))
 
   // the base class provides the following handles for use:
   // stream_env_cfg: cfg

@@ -24,6 +24,7 @@ package stream_reg_env_pkg;
   // functions
 
   // package sources
+  `include "stream_reg_cov.sv"
   `include "stream_reg_env_cfg.sv"
   `include "stream_reg_env.sv"
   `include "stream_reg_vseq_list.sv"

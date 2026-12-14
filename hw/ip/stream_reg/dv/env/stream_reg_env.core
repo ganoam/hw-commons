@@ -11,6 +11,7 @@ filesets:
       - ganoam:dv:stream_env
     files:
       - stream_reg_env_pkg.sv
+      - stream_reg_cov.sv: {is_include_file: true}
       - stream_reg_env_cfg.sv: {is_include_file: true}
       - stream_reg_env.sv: {is_include_file: true}
       - seq_lib/stream_reg_vseq_list.sv: {is_include_file: true}
