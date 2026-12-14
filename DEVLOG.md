@@ -132,3 +132,15 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 - Rig lint clean: 0 CLASSREFDTYPE. The instance-context note was elaboration decoration, not the trigger; the connect()/`get()` failures were the same formal-keyed spec-identity split as the omitted-decl path, fixed upstream together.
 - The connect()/get() workaround sites are revertible; classrefdtype README's trigger section marked Resolved, `WORKAROUNDS.md` status updated, and the #8588 comment draft (`report.md`) dropped its stale connect() paragraph.
 - owner: posted the classrefdtype comment on verilator/verilator#8588 (`T::type_id::create` surface, three-variant reproducer: bare and `#(32)` fail, `#(32,32)` works); `report.md` keeps the submitted text.
+
+## 2026-12-10/12-11 [inferred from git log]: Verilator workarounds reverted
+
+- owner: reverted the classrefdtype / inherited-param-scope workaround sites across `dv_base_agent` and `push_pull_agent` (the `connect()`/`get()` surface verified dead on v5.054-582).
+- owner: reverted the three workaround families whose upstream fixes were verified on v5.054-582: output-after-timing locals+copy-out in `csr_utils_pkg.sv`, const-ref-fork by-value signature in `csr_aliasing_seq.sv`, and the `stream_reg_env_cfg` typedef alias.
+  No `VLT-WORKAROUND` tags remain in `hw/`; the `vlt-debug/` bug docs stay as the catalog.
+- owner: `stream_env` generalized to type parameters (`CFG_T`, `COV_T`, `SCOREBOARD_T`, `VIRTUAL_SEQUENCER_T`, defaulting to the stream classes); `stream_reg_env_cfg` is a real thin class again, no longer forced into a typedef alias.
+- owner: `.gitignore` gained `__pycache__`, `obj_dir`.
+
+## 2026-12-14 [inferred from git log]: stream_reg coverage collector skeleton
+
+- owner: added `stream_reg_cov`, a thin `stream_env_cov` subclass bound into `stream_reg_env` via `COV_T`; `stream_reg_env_cfg` gained the macro includes for its factory registrations and `stream_env_cov`'s param-utils call switched to named parameter binding.

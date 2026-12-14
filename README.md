@@ -11,8 +11,8 @@ A reusable DV **methodology + infrastructure + primitive-IP library**, built as 
 
 | already in the repo | gives you | source |
 |---|---|---|
-| `hw/dv/sv/` | agents, scoreboard, RAL bases, `csr_utils`, `common_ifs` | opentitan [1] |
-| `util/reggen`, `util/uvmdvgen` | register + env generators | opentitan [1] |
+| `hw/dv/sv/` | agents, scoreboard, RAL bases, `csr_utils`, `common_ifs` | opentitan  |
+| `util/reggen`, `util/uvmdvgen` | register + env generators | opentitan |
 | `hw/ip/prim(+generic)` | reusable low-level design IP | opentitan |
 | `doc/contributing/dv/` | methodology documents | opentitan |
 | `deps/uvm-verilator` | UVM-on-Verilator port | uvm-verilator |
@@ -21,8 +21,6 @@ A reusable DV **methodology + infrastructure + primitive-IP library**, built as 
 | `./dv` | OT-generated env + hand edits | ganoam |
 | `hw/uvm-pure/` | hand-rolled UVM bench | ganoam |
 | `vlt-debug/` | Verilator bug repros + workaround docs | ganoam (+ AI) |
-
-[1] with  Verilator workarounds in `dv_base_agent`/`push_pull_agent`, minor uvmdvgen vendor/template fixes
 
 ---
 ## Why it exists: For me, to learn.

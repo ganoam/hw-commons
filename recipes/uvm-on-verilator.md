@@ -1,6 +1,6 @@
 # Porting a UVM environment to Verilator
 
-Workflow for getting an OpenTitan-style UVM testbench running on Verilator plus a UVM port (e.g. `uvm-verilator`), when the original target was a commercial simulator.
+Workflow for getting an OpenTitan-style UVM testbench running on Verilator plus a UVM port such as `uvm-verilator`, when the original target was a commercial simulator.
 The content of this file is unconfirmed and evolving.
 
 ## Known limits to design around first

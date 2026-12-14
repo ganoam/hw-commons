@@ -18,8 +18,8 @@ Low effort, high value; shrinks the workaround list permanently.
 
 - [ ] File Verilator bug reports from `vlt-debug/` reproducers:
       - (tracked) dependent-specialization identity failures (`uvm_factory` type paths): verilator/verilator#8588, comment posted 2026-12-10
-      - automatic-task output formals written from class tasks under fork
-      - `const ref` queue captured by nested `join_none` processes
+      - (moot) automatic-task output formals written from class tasks under fork: fixed upstream by v5.054-582, workaround reverted, no report needed
+      - (moot) `const ref` queue captured by nested `join_none` processes: fixed upstream by v5.054-582, workaround reverted, no report needed
       - time-zero `@event` race in `clk_rst_if` (`.triggered` fix)
       - (filed) inherited type param as `::` scope under explicit specialization: verilator/verilator#9569
 - [ ] `uvm-verilator` fork fixes:
@@ -74,9 +74,8 @@ Parallel to the TL-UL ladder; feeds on the reuse map appendix.
 
 Be honest about what cannot be fixed in this repo.
 
-- Covergroups: Verilator has no covergroup support.
-  OT DV signoff is coverage-driven; near-term options are coverage-less sims, or Verilator code coverage (line/toggle/FSM) as a partial proxy.
-  This is an upstream feature request, not a port fix.
+- Covergroups: supported upstream since the v5.04x series and present in the fork; enable with `--coverage-user` or `--coverage` (which also gives line/toggle/FSM code coverage, the earlier proxy).
+  Runtime verification on a UVM env is pending (first attempt on `stream_reg` in flight); `DV_FCOV_*` macros and SVA `cover` support still unsurveyed.
 - SVA: Verilator supports a subset of concurrent assertions.
   `prim_assert` usage across OT needs a survey: which forms elaborate and which are silently dropped.
 - `uvm_hdl` over VPI: Verilator's VPI resolves public/synthesized names only; backdoor into optimized-away internals may fail silently.
@@ -105,7 +104,7 @@ Be honest about what cannot be fixed in this repo.
 
 Critical path: Phase 1 and the compat discipline in Phase 2 are days-to-weeks.
 `tl_agent` (bench 6 / step 2.4) is the single largest engineering item: without it, no real OT IP env runs.
-The covergroup gap (Phase 3) cannot be closed here, only worked around or upstreamed.
+The covergroup gap itself is closed by the fork; the Phase-3 remainder is SVA-cover/`uvm_hdl` characterization and coverage-driven signoff integration.
 
 ## Appendix: reuse map for AXI-Lite components
 
