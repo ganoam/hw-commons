@@ -144,3 +144,10 @@ Docs + repros in `vlt-debug/const-ref-fork/`.
 ## 2026-12-14 [inferred from git log]: stream_reg coverage collector skeleton
 
 - owner: added `stream_reg_cov`, a thin `stream_env_cov` subclass bound into `stream_reg_env` via `COV_T`; `stream_reg_env_cfg` gained the macro includes for its factory registrations and `stream_env_cov`'s param-utils call switched to named parameter binding.
+
+## 2026-12-14: AGENTS.md slimmed to rules-only + recipes drift fix
+
+- AGENTS.md now carries permanent rules and conventions only (the constraint is recorded there as a rule).
+  Tracking sections moved out: the bug-catalog table (`vlt-debug/` per-bug READMEs + `WORKAROUNDS.md` are the homes), known limitations (ROADMAP Phase 3 already held them), current state/next steps (ROADMAP/DEVLOG), and the `stream_env` design decisions (new `hw/dv/sv/stream_env/README.md`, per the dv-library-extraction recipe's library-docs prescription).
+- `vlt-debug/WORKAROUNDS.md` statuses refreshed: the three fixed-upstream workarounds marked reverted; classrefdtype sites reverted with the #8588 comment posted.
+- `recipes/uvm-on-verilator.md` intro reworded (`e.g.` -> `such as`) to stop the `skills-drift-check` `first_sentence()` false positive; the generated SKILL.md description refreshed to match.

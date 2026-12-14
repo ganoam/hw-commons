@@ -34,6 +34,8 @@ Docs: `README.md` (charter + attribution table), `ROADMAP.md` (port phases + IP-
 - README upkeep specifics: the **attribution table** must stay true.
   Add/adjust a row when vendoring new OpenTitan subtrees or adding authored components.
   Cross-check `ROADMAP.md` checkboxes when milestones land.
+- This file holds permanent rules and conventions only.
+  No status, in-flight work, per-bug data, or design rationale: those live in README/ROADMAP/DEVLOG and the per-directory docs they point to.
 - Non-obvious tool/command knowledge does NOT go in this repo.
   It lives in `deps/workflows/tricks/` (style rules: `agents/workflow.md`).
 
@@ -73,12 +75,10 @@ Do NOT tag `` `ifdef VERILATOR `` feature gates or `/* verilator lint_off */` pr
 
 ## Layout: vendored vs. authored
 
-The README attribution table is authoritative.
-~95% vendored from lowRISC/OpenTitan: `hw/dv/sv/` shared DV libs, `hw/ip/prim*` + `hw/ip/tlul`, `util/reggen` + `util/uvmdvgen`, `doc/contributing/dv/methodology`, `DVCodingStyle.md`.
-Authored here: `hw/ip/stream_reg/` (pilot IP: RTL, `pre_dv/` ad-hoc TB, `pure_uvm/` hand-rolled UVM bench, `dv/` generated env), `hw/dv/sv/stream_env/` (reusable parameterized env generalized out of the stream_reg env), `vlt-debug/`, `hw/top_dummy/`, top-level docs.
+The README attribution table is authoritative for which paths are vendored lowRISC/OpenTitan and which are authored here.
 
 `deps/uvm-verilator/` is a git submodule, a fork of the Accellera IEEE 1800.2 UVM kit adapted for Verilator.
-**Version skew matters**: OT code is written against UVM 1.2 idioms; the port is 1800.2-2020 with lazily-initialized `phase_done` objections (one shim already needed, see ROADMAP Phase 2; prefer a compat layer over patching OT files).
+**Version skew matters**: OT code is written against UVM 1.2 idioms; the port is 1800.2-2020 with lazily-initialized `phase_done` objections (prefer a compat layer in the fork over patching vendored files).
 
 ## Toolchain and build
 
@@ -100,40 +100,9 @@ $ fusesoc --cores-root=. run --target=lint --setup --build ganoam:dv:stream_reg_
 
 Build artifacts: `build/ganoam_dv_stream_reg_sim_0.1/{lint,sim}-verilator`.
 
-## The Verilator bug catalog (`vlt-debug/`)
+## Where state lives
 
-All characterized on the fork above.
-Each dir: README (trigger analysis) + `repros/` (minimal cases, controls that pass) + `rig/` (real-filelist reproducer).
-Re-verified on `v5.054-582`: `output-after-timing`, `const-ref-fork`, `inherited-randmember-scope` fixed upstream (workarounds revertible, not yet reverted); `classrefdtype` partially improved (omitted-decl path fixed, bare-name create still fails); `inherited-param-scope` unchanged.
-
-| Bug ID | Trigger | Workaround sites |
-|---|---|---|
-| `classrefdtype` | Dependent default param + omitted specialization → broken type identity: `expects CLASSREFDTYPE 'X', got CLASSREFDTYPE 'X'`; also rejects legal `connect()` of imp classes (upstream #8588). Fix: explicit `#(...)` + provider-side typedefs + `$cast`. | 7 sites in `dv_base_agent/` and `push_pull_agent/` |
-| `inherited-param-scope`: filed as #9569 | Inherited type param unusable as `::` scope once bound through `#(...)`: fails via bare name, concrete `e::`, and transitively; `B::P` (legal generic-name semantics) and `B#(args)::P` (silently wrong) both bind the *default* param (#6814 related). | avoided spelling in `push_pull_agent.sv` (removed by in-flight classrefdtype revert) |
-| `output-after-timing` | IEEE §13.2.2: automatic-task output formals bound into timed class-task outputs under `fork` rejected (arguably strict check, not a bug). Fix: locals + copy-out after `join`. | 2 sites in `csr_utils_pkg.sv` |
-| `const-ref-fork` | Codegen: `const ref` queue captured by outer fork + inner `join_none` → non-const `&` in `__Vfork` → g++ "discards qualifiers". Fix: pass by value. | `csr_aliasing_seq.sv` (`randomize_chunk`, `read_back_chunk`) |
-| `inherited-randmember-scope` | `.randomize()` on handle typed as concrete subclass of parameterized base with `rand` object member + constraints → `V3Scope.cpp:120` internal error. Fix: typedef alias instead of subclass (costs per-IP factory registration). | `stream_reg_env_cfg.sv` |
-
-Also fixed along the way: `clk_rst_if` time-zero `@event`/`.triggered` race; `uvm-verilator` `uvm_pkg.core` (`uvm_dpi.cc` as `cppSource`).
-
-## stream_env design decisions (do not re-litigate)
-
-- New `stream_env` components take a single `DataWidth` param, NOT the `push_pull_*` pair.
-  `HostDataWidth`/`DeviceDataWidth` are *direction* widths (req vs rsp) on one interface: a width-converter IP would need `InDataWidth`/`OutDataWidth` per interface instead.
-  That refactor was discussed and deliberately NOT applied; if needed later: env gets `#(InDataWidth, OutDataWidth = InDataWidth)` and each agent binds both direction widths to its own side's width.
-- Thin per-IP subclasses exist because factory/type identity needs concrete classes, except `stream_reg_env_cfg`, which is a `typedef` alias of the specialization (workaround above).
-- `push_pull_item` is overridden with `d_data == '0` (non-bidirectional); only `h_data` is used.
-- Redundant `` `include "uvm_macros.svh"`/`"dv_macros.svh"` `` in class files are intentional (LSP): don't remove as dupes.
-
-## Known limitations (do not "fix" here)
-
-- No covergroups in Verilator: OT signoff is coverage-driven; near-term proxy is line/toggle/FSM code coverage (ROADMAP Phase 3).
-- SVA subset only; `prim_assert` elaboration coverage unsurveyed.
-- `uvm_hdl`/VPI resolves public/synthesized names only; backdoor into optimized-away internals can fail silently.
-  RAL frontdoor/backdoor unverified at runtime; `dv_base_reg_block` typedef in the generated env_pkg may be dead.
-
-## Current state and next steps
-
-- `stream_reg_sim` builds and runs end-to-end; scoreboard checks; runtime issues already worked through (objection lifecycle, agent `if_mode`, item compare, auto device-sequence response).
-- `stream_env` refactor landed (`20c35ae5`): parameterized env + thin `stream_reg` subclasses.
-- Next (ROADMAP): verify `num_trans`-parameterized smoke test end-to-end; file `vlt-debug` bug reports (draft only, owner files); reuse `stream_env` on `stream_fifo` to prove reusability; RAL + `tl_agent` is the big wall for real OT IPs.
+- `vlt-debug/`: the Verilator bug catalog: per-bug dir with README (trigger analysis), `repros/`, `rig/`; `WORKAROUNDS.md` is the site registry.
+- `ROADMAP.md`: phase status, known platform limitations (Phase 3), next benches.
+- `DEVLOG.md`: chronology, including workaround add/remove history.
+- Design rationale and binding decisions for a piece of code live in READMEs colocated with that code.
