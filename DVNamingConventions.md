@@ -72,3 +72,24 @@ Scoreboards pull through fifos for order tolerance and EOT content dump; imps ar
   Upstream is roughly split (547 `cp_` vs. 530 bare); repo rule is `cp_` for all new code.
 - Cross: `<name>_cross` (`nvm_req_lock_cross`, `cp_sign_cross`, `reset_cross`); describe the crossed quantities in the stem, e.g. `state_io_cross`.
 - Bins: lowercase descriptive names; `ignore_bins`/`illegal_bins` per `DVCodingStyle.md` (illegal_bins documents impossibility, never the check).
+
+## Bound design-side coverage (`dv/cov/`)
+
+White-box coverage bound into the DUT lives in `dv/cov/`, a lane separate from `dv/sva/` assertions.
+Upstream reference: `csrng` (`dv/cov/csrng_cov_if.sv` + `csrng_cov_bind.sv` + `csrng_cov.core`), `cip_mubi_cov_if`, `pwrmgr_cov_bind`.
+
+| construct | shape | upstream examples |
+|---|---|---|
+| coverage unit | `interface <ip>_cov_if`, file `dv/cov/<ip>_cov_if.sv` | `csrng_cov_if`, `edn_cov_if`, `entropy_src_cov_if` |
+| bind file | `dv/cov/<ip>_cov_bind.sv`, module `<ip>_cov_bind` | `csrng_cov_bind`, `pwrmgr_cov_bind` |
+| bound instance | `u_<ip>_cov_if` | `u_csrng_cov_if`, `u_rom_ctrl0_good_mubi_cov_if` |
+| FuseSoC core | `dv/cov/<ip>_cov.core`, own core per IP | `lowrisc:dv:csrng_cov` |
+
+Rules:
+
+- The coverage unit is an `interface`, never a module: only an interface gives a virtual-interface handle, which is what lets `tb` publish `dut.u_<ip>_cov_if` through config_db when env code needs to reach it.
+- `dv/sva/<ip>_bind.sv` (module `<ip>_bind`) is reserved for assertion binds (`tlul_assert`, `<ip>_csr_assert_fpv`); coverage binds never go in it.
+- DUT internals are referenced hierarchically inside the cov_if (IEEE 23.8 upward references: `u_csrng_core.*` instance-name anchor, `entropy_src.*` module-name anchor), keeping ports to clock/reset so the bind can use `(.*)`.
+  Anchor every upward reference on the Verilator fork; bare unanchored names do not resolve.
+- Covergroup instantiation is gated by `DV_FCOV_INSTANTIATE_CG`; upstream toggles an `en_full_cov` bit via config_db, our `+en_cov` plusarg is the equivalent.
+- Bind modules are extra toplevels: `sim_tops` entries under dvsim, tb.sv instantiations under the fusesoc flow.
