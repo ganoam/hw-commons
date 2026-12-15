@@ -105,6 +105,6 @@ Build artifacts: `build/ganoam_dv_stream_reg_sim_0.1/{lint,sim}-verilator`.
 ## Where state lives
 
 - `vlt-debug/`: the Verilator bug catalog: per-bug dir with README (trigger analysis), `repros/`, `rig/`; `WORKAROUNDS.md` is the site registry.
-- `ROADMAP.md`: phase status, known platform limitations (Phase 3), next benches.
+- `ROADMAP.md`: workstream status, known platform limitations (Workstream 3), next benches.
 - `DEVLOG.md`: chronology, including workaround add/remove history.
 - Design rationale and binding decisions for a piece of code live in READMEs colocated with that code.

@@ -2,9 +2,10 @@
 
 Goal: make OpenTitan-style UVM verification environments usable on fully open-source tools (Verilator + the `uvm-verilator` port), consumable by the community as reusable DV infrastructure rather than a personal bench.
 
-Each phase produces independently useful output: upstream bug reports, a compat layer, a capability ladder, and finally regression/CI integration.
+Each workstream produces independently useful output: upstream bug reports, a compat layer, a capability ladder, and finally regression/CI integration.
+Workstreams are concurrent tracks in rough dependency order, not a sequence; the numbers are stable references, several can be in flight at once.
 
-## Phase 0: Proof of concept (mostly done)
+## Workstream 0: Proof of concept (mostly done)
 
 One OT-style UVM env (`stream_reg`) builds and runs end-to-end on Verilator + `uvm-verilator` (IEEE 1800.2-2020 port).
 Workaround catalog lives in `vlt-debug/` with minimal reproducers.
@@ -12,7 +13,7 @@ Workaround catalog lives in `vlt-debug/` with minimal reproducers.
 - [x] `stream_reg` verified the lowRISC way: `dv_lib`/`push_pull_agent`/scoreboard env runs end-to-end.
 - [ ] Sim completes a `num_trans`-parameterized smoke test with scoreboard checking; no hangs; clean objection lifecycle.
 
-## Phase 1: Upstream what can be upstreamed
+## Workstream 1: Upstream what can be upstreamed
 
 Low effort, high value; shrinks the workaround list permanently.
 
@@ -27,7 +28,7 @@ Low effort, high value; shrinks the workaround list permanently.
       - document the required `--vpi` flag (VPI is needed by `uvm_hdl_*`, `uvm_cmdline_processor`, `uvm_hdl_polling`)
 - [ ] Publish the known-issues / workaround catalog for OT DV on Verilator.
 
-## Phase 2: Run vendored environments, in dependency order
+## Workstream 2: Run vendored environments, in dependency order
 
 Working rule: vendored sources stay unmodified.
 Compatibility deltas live in the `uvm-verilator` fork (shims) or as tagged workarounds.
@@ -70,18 +71,18 @@ Parallel to the TL-UL ladder; feeds on the reuse map appendix.
 - [ ] Hand-written AXI register bank
 - [ ] Adapt reggen: generate from hjson spec -> autogenerate SW artifacts and documentation
 
-## Phase 3: Known-hard gaps
+## Workstream 3: Explore Verilator support
 
-Be honest about what cannot be fixed in this repo.
+Characterize what the fork supports; most entries are surveys, not walls.
 
 - Covergroups: supported upstream since the v5.04x series and present in the fork; enable with `--coverage-user` or `--coverage` (which also gives line/toggle/FSM code coverage, the earlier proxy).
-  Runtime verification on a UVM env is pending (first attempt on `stream_reg` in flight); `DV_FCOV_*` macros and SVA `cover` support still unsurveyed.
+  Verified at runtime on `stream_reg` at agent, bound-DUT, and env level. SVA `cover` support still unsurveyed.
 - SVA: Verilator supports a subset of concurrent assertions.
   `prim_assert` usage across OT needs a survey: which forms elaborate and which are silently dropped.
 - `uvm_hdl` over VPI: Verilator's VPI resolves public/synthesized names only; backdoor into optimized-away internals may fail silently.
   Needs characterization tests.
 
-## Phase 4: Engineering quality (usable, not just runnable)
+## Workstream 4: Engineering quality (usable, not just runnable)
 
 - [x] Incremental builds: `--skip-identical`, ccache, `-CFLAGS -O0`, `mold`, lint target downgraded to `lint-only` mode.
 - [ ] Further: `--output-split` tuning, optional clang++ (needs `CXX ?=` in verilated.mk), tmpfs build root, `--build` without `--setup`.
@@ -93,7 +94,7 @@ Be honest about what cannot be fixed in this repo.
 - [x] Consolidate lowRISC instructions and guides into documented own workflows (`deps/workflows`: rules, workflow, recipes, tricks).
 - [ ] Evaluate the lowRISC methodology against own research: cut unnecessary fluff; fix parameter ripple (full-width agents + info_t feasible?).
 
-## Phase 5: Community packaging
+## Workstream 5: Community packaging
 
 - [ ] CI: GitHub Action running `fusesoc run --target sim` on a small IP, proving the flow stays green with zero commercial tooling.
 - [ ] Docs: setup instructions and a feature support matrix (works / stubbed / unsupported).
@@ -102,9 +103,9 @@ Be honest about what cannot be fixed in this repo.
 
 ---
 
-Critical path: Phase 1 and the compat discipline in Phase 2 are days-to-weeks.
+Critical path: Workstream 1 and the compat discipline in Workstream 2 are days-to-weeks.
 `tl_agent` (bench 6 / step 2.4) is the single largest engineering item: without it, no real OT IP env runs.
-The covergroup gap itself is closed by the fork; the Phase-3 remainder is SVA-cover/`uvm_hdl` characterization and coverage-driven signoff integration.
+The covergroup gap itself is closed by the fork; the Workstream-3 remainder is SVA-cover/`uvm_hdl` characterization and coverage-driven signoff integration.
 
 ## Appendix: reuse map for AXI-Lite components
 
