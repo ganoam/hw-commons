@@ -4,8 +4,10 @@ lazyverilog.toml
 dump.fst
 toplevels.list
 vcode.f
+.devin
 
 obj_dir
 **/obj_dir
 __pycache__
 **/__pycache__
+coverage.dat
