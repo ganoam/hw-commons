@@ -36,7 +36,7 @@ A reusable DV **methodology + infrastructure + primitive-IP library**, built as 
     - ✔ Pure-UVM testbench running
     - ✔ First module to exercise the opentitan flow
         - refine verification methods:
-            - coverage collection
+            - ✔ coverage collection
     - Test verilator maturity, [find bugs](https://github.com/verilator/verilator/issues?q=is%3Aissue+author%3Aganoam), [fixes](https://github.com/verilator/verilator/pulls?q=is%3Apr+author%3Aganoam), and workarounds
         - report remaining bugs in vlt-debug
 - → **Grow the library**:

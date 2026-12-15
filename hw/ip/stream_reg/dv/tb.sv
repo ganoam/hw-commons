@@ -36,6 +36,9 @@ module tb;
     .out_data_o(u_out_if.h_data)
   );
 
+  // SVA and DUT-internal coverage binds
+  stream_reg_bind u_stream_reg_bind();
+
   initial begin
     // drive clk and rst_n from clk_if
     u_clk_rst_if.set_active();

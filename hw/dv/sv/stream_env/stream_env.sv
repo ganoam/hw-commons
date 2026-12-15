@@ -40,6 +40,10 @@ class stream_env #(parameter int DataWidth = 32,
       m_in_agent.monitor.analysis_port.connect(scoreboard.in_fifo.analysis_export);
       m_out_agent.monitor.analysis_port.connect(scoreboard.out_fifo.analysis_export);
     end
+    if (cfg.en_cov) begin
+      m_in_agent.monitor.analysis_port.connect(cov.stream_in_imp);
+      m_out_agent.monitor.analysis_port.connect(cov.stream_out_imp);
+    end
     if (cfg.is_active && cfg.m_in_agent_cfg.is_active) begin
       virtual_sequencer.in_sequencer_h = m_in_agent.sequencer;
     end

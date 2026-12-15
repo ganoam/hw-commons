@@ -20,6 +20,7 @@ filesets:
     file_type: systemVerilogSource
 
 targets:
+  # sim without coverage
   sim: &sim_target
     toplevel: tb
     filesets:
@@ -42,6 +43,22 @@ targets:
           - "-LDFLAGS -fuse-ld=mold" # Faster linker: sudo apt install mold / or just remove.
           - "-skip-identical"
 
+  # sim with full coverage: code coverage + automatic coverage + functional coverage
+  sim_cov:
+    <<: *sim_target
+    tools:
+      verilator:
+        verilator_options:
+          - "--coverage" # code (line/toggle/expr/fsm) + covergroup coverage
+
+  # sim with functional coverage: no code coverage no automatic coverage
+  sim_cov_user:
+    <<: *sim_target
+    tools:
+      verilator:
+        verilator_options:
+          - "--coverage-user" # covergroup coverage only
+
   # TODO: add a lint check cfg in `hw/top_earlgrey/lint/top_earlgrey_dv_lint_cfgs.hjson`
   lint:
     toplevel: tb
@@ -57,3 +74,4 @@ targets:
           - "-Wno-fatal"
           - "--timing"
           - "+define+UVM"
+          - "--coverage-user" # keep covergroup code on the lint path

@@ -1,6 +1,7 @@
 // Copyright lowRISC contributors (OpenTitan project).
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.
 // SPDX-License-Identifier: Apache-2.0
+// Modifications by ganoam.
 
 // Include FCOV RTL by default. Disable it for synthesis and where explicitly requested (by defining
 // DV_FCOV_DISABLE).
@@ -11,9 +12,9 @@
 `endif
 
 // Disable instantiations of FCOV coverpoints or covergroups.
-`ifdef VERILATOR
-  `define DV_FCOV_DISABLE_CP
-`elsif DV_FCOV_DISABLE
+// ganoam: the `ifdef VERILATOR` arm was removed; the Verilator fork in use
+// supports covergroups (--coverage-user).
+`ifdef DV_FCOV_DISABLE
   `define DV_FCOV_DISABLE_CP
 `endif
 
