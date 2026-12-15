@@ -28,6 +28,8 @@ Docs: `README.md` (charter + attribution table), `ROADMAP.md` (port phases + IP-
   Doubly important here: history rewrites happen and the vendored-vs-authored boundary must be reviewed by a human.
 - **Reversible workarounds only.**
   Every Verilator workaround must be revertible when the upstream bug is fixed: tag it `VLT-WORKAROUND`, show the intended code, register it in `vlt-debug/WORKAROUNDS.md`.
+- `DVCodingStyle.md` (root, vendored lowRISC DV style guide): binding on all authored DV code.
+  `DVNamingConventions.md` (root): binding DV naming layer one below it, current and future.
 - Commit style: `[area] short lowercase summary` (see `git log`).
   Git history may be rewritten (README warns of force-pushes); vendored history is preserved via `git filter-repo` merges.
 - `DEVLOG.md`: dated sections, newest at the bottom
