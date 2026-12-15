@@ -36,8 +36,9 @@ module tb;
     .out_data_o(u_out_if.h_data)
   );
 
-  // SVA and DUT-internal coverage binds
+  // Assertion binds and functional coverage bind
   stream_reg_bind u_stream_reg_bind();
+  stream_reg_cov_bind u_stream_reg_cov_bind();
 
   initial begin
     // drive clk and rst_n from clk_if

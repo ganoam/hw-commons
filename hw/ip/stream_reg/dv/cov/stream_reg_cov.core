@@ -1,0 +1,22 @@
+CAPI=2:
+# Copyright lowRISC contributors (OpenTitan project).
+# Modifications by ganoam.
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+name: "ganoam:dv:stream_reg_cov:0.1"
+description: "STREAM_REG functional coverage interface & bind"
+
+filesets:
+  files_dv:
+    depend:
+      - lowrisc:dv:dv_fcov_macros
+      - ganoam:ip:stream_reg
+    files:
+      - stream_reg_cov_if.sv
+      - stream_reg_cov_bind.sv
+    file_type: systemVerilogSource
+
+targets:
+  default:
+    filesets:
+      - files_dv

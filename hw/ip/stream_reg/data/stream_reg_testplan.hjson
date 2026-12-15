@@ -37,7 +37,7 @@
       name: state_cg
       desc: '''
             Skid-buffer occupancy {in_data_valid, out_data_valid}, probed inside the
-            DUT by stream_reg_dut_cov (bound via stream_reg_bind).
+            DUT by stream_reg_cov_if (bound via stream_reg_cov_bind).
             - cp_state : three reachable fill states; 2'b10 is an illegal_bin
             - cp_trans : named transitions fill/stash/move/drain/hold/full_hold
             - cp_in_hs / cp_out_hs : {valid,ready} handshake state per interface,
@@ -52,7 +52,7 @@
       name: wrsrc_cg
       desc: '''
             Which source wrote the output register each cycle: direct write,
-            flow-through, or skid-buffer move (stream_reg_dut_cov).
+            flow-through, or skid-buffer move (stream_reg_cov_if).
             '''
     }
     {

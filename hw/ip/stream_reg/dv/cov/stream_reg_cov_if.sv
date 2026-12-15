@@ -1,33 +1,27 @@
 // Copyright lowRISC contributors (OpenTitan project).
-// Generated from lowRISC uvmdvgen templates; modifications by ganoam.
+// Modifications by ganoam.
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.
 // SPDX-License-Identifier: Apache-2.0
 //
 // White-box functional coverage for stream_reg, bound into the DUT by
-// stream_reg_bind. Ports connect to internal state (reg_q, the skid buffer
-// occupancy), which the interface-level covergroups in push_pull_agent_cov
-// cannot express jointly. Instantiation is gated by +en_cov=1 via
-// DV_FCOV_INSTANTIATE_CG, matching the UVM-side en_cov chain.
+// stream_reg_cov_bind. DUT internals are referenced hierarchically from the
+// bound scope (stream_reg.reg_q.in_data_valid/reg_q.out_data_valid are the skid-buffer
+// occupancy bits), which the interface-level covergroups in
+// push_pull_agent_cov cannot express jointly. Instantiation is gated by
+// +en_cov=1 via DV_FCOV_INSTANTIATE_CG, matching the UVM-side en_cov chain.
 
-module stream_reg_dut_cov #(
-  parameter int unsigned DataWidth = 32
-) (
-  input  logic clk_i,
-  input  logic rst_ni,
-  input  logic in_data_valid,  // reg_q.in_data_valid: skid slot occupied
-  input  logic out_data_valid, // reg_q.out_data_valid: output reg holds data
-  input  logic in_ready_o,     // bound port: checked against ~in_data_valid
-  input  logic out_valid_o,    // bound port: checked against out_data_valid
-  input  logic in_valid_i,
-  input  logic out_ready_i
+interface stream_reg_cov_if (
+  input logic clk_i,
+  input logic rst_ni
 );
 
   `include "dv_fcov_macros.svh"
 
-  // Joint skid-buffer occupancy {in_data_valid, out_data_valid} and its arcs.
-  // 2'b10 is unreachable in the RTL ($fatal) and re-flagged as illegal here.
-  // cp_in_hs / cp_out_hs use the same {valid, ready} encoding as the agent-side
-  // valid_ready_cg, so the cross reads as fill-state x interface activity.
+  // Joint skid-buffer occupancy {reg_q.in_data_valid, reg_q.out_data_valid} and
+  // its arcs. 2'b10 is unreachable in the RTL ($fatal) and re-flagged as
+  // illegal here. cp_in_hs / cp_out_hs use the same {valid, ready} encoding as
+  // the agent-side valid_ready_cg, so the cross reads as fill-state x
+  // interface activity.
   covergroup state_cg(string name) with function sample(
       logic [1:0] state, logic [1:0] in_hs, logic [1:0] out_hs);
     option.per_instance = 1;
@@ -98,10 +92,10 @@ module stream_reg_dut_cov #(
   // Decodes the same conditions as the RTL case arms to identify which source
   // fed out_data this cycle. For coverage only; not a correctness check.
   function automatic logic [1:0] wrsrc();
-    unique case ({in_data_valid, out_data_valid})
-      2'b00:   return in_valid_i ? 2'd1 : 2'd0;
-      2'b01:   return (in_valid_i && out_ready_i) ? 2'd2 : 2'd0;
-      2'b11:   return out_ready_i ? 2'd3 : 2'd0;
+    unique case ({stream_reg.reg_q.in_data_valid, stream_reg.reg_q.out_data_valid})
+      2'b00:   return stream_reg.in_valid_i ? 2'd1 : 2'd0;
+      2'b01:   return (stream_reg.in_valid_i && stream_reg.out_ready_i) ? 2'd2 : 2'd0;
+      2'b11:   return stream_reg.out_ready_i ? 2'd3 : 2'd0;
       default: return 2'd0;
     endcase
   endfunction
@@ -109,9 +103,9 @@ module stream_reg_dut_cov #(
   always @(posedge clk_i) begin
     if (rst_ni) begin
       if (state_cg_inst != null) begin
-        state_cg_inst.sample({in_data_valid, out_data_valid},
-                             {in_valid_i, in_ready_o},
-                             {out_valid_o, out_ready_i});
+        state_cg_inst.sample({stream_reg.reg_q.in_data_valid, stream_reg.reg_q.out_data_valid},
+                             {stream_reg.in_valid_i, stream_reg.in_ready_o},
+                             {stream_reg.out_valid_o, stream_reg.out_ready_i});
       end
       if (wrsrc_cg_inst != null) wrsrc_cg_inst.sample(wrsrc());
     end
@@ -128,4 +122,4 @@ module stream_reg_dut_cov #(
     end
   end
 
-endmodule
+endinterface : stream_reg_cov_if
