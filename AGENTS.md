@@ -17,7 +17,7 @@ That ambition shapes how work is done here:
 - **Every binding decision gets documented somewhere**: doc roles per `deps/workflows/agents/workflow.md` (layering).
   Repo-specific addition: `vlt-debug/WORKAROUNDS.md` indexes reversible workarounds.
 
-Docs: `README.md` (charter + attribution table), `ROADMAP.md` (port phases + IP-level roadmap; absorbed the old planning docs), `DEVLOG.md` (chronology).
+Docs: `README.md` (charter + repo-layout/source table), `ROADMAP.md` (port phases + IP-level roadmap; absorbed the old planning docs), `DEVLOG.md` (chronology).
 
 ## Repo-specific rules
 
@@ -33,8 +33,9 @@ Docs: `README.md` (charter + attribution table), `ROADMAP.md` (port phases + IP-
 - Commit style: `[area] short lowercase summary` (see `git log`).
   Git history may be rewritten (README warns of force-pushes); vendored history is preserved via `git filter-repo` merges.
 - `DEVLOG.md`: dated sections, newest at the bottom
-- README upkeep specifics: the **attribution table** must stay true.
-  Add/adjust a row when vendoring new OpenTitan subtrees or adding authored components.
+- README upkeep specifics: the **Repo Layout table's `Original Source` column** must stay true.
+  Add/adjust a row when vendoring new subtrees or adding authored components; per-path provenance detail lives in `git log`, not the README.
+  New vendored imports also get a row in the `Import history` table (date, upstream SHA, imported paths).
   Cross-check `ROADMAP.md` checkboxes when milestones land.
 - This file holds permanent rules and conventions only.
   No status, in-flight work, per-bug data, or design rationale: those live in README/ROADMAP/DEVLOG and the per-directory docs they point to.
@@ -77,7 +78,7 @@ Do NOT tag `` `ifdef VERILATOR `` feature gates or `/* verilator lint_off */` pr
 
 ## Layout: vendored vs. authored
 
-The README attribution table is authoritative for which paths are vendored lowRISC/OpenTitan and which are authored here.
+The README Repo Layout table's `Original Source` column is authoritative at path granularity for what is vendored vs. authored; `git log` holds the detailed upstream provenance.
 
 `deps/uvm-verilator/` is a git submodule, a fork of the Accellera IEEE 1800.2 UVM kit adapted for Verilator.
 **Version skew matters**: OT code is written against UVM 1.2 idioms; the port is 1800.2-2020 with lazily-initialized `phase_done` objections (prefer a compat layer in the fork over patching vendored files).

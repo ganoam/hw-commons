@@ -5,12 +5,12 @@ The content of this file is unconfirmed and evolving.
 
 ## Known limits to design around first
 
-- No covergroups.
-  Functional coverage intent must be documented or reimplemented, not ported.
 - SVA support is partial.
   Simple immediate/concurrent assertions mostly work; sequence-heavy properties may not.
 - `uvm_hdl` / backdoor access is limited.
   Prefer frontdoor or interface-based access where possible.
+- Unanchored upward name references do not resolve (`vlt-debug/bare-upward-ref`); anchor every upward ref per IEEE 23.8 (`<modname>.<sig>` or `<inst>.<sig>`).
+  Bound-unit internals must be reached via anchored refs or the bind port map.
 - Timing constructs in classes (delays, event waits inside automatic tasks) hit elaboration bugs more often than module-level code.
 
 ## Triage order for failures
